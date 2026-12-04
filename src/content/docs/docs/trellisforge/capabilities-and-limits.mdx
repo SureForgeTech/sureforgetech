@@ -1,0 +1,46 @@
+---
+title: Capabilities and limits
+description: What Trellis supports in Jira Cloud and what to do when a view or operation reaches a limit.
+---
+
+Open **Help → Check this site** to see the Jira features available on your site and the permissions Trellis can use.
+
+## Outlines and searches
+
+An outline loads up to 5,000 matching items by default and up to 10,000 on request. If Trellis stops loading at a limit, narrow the Jira filter before relying on a total or chart. Including parents can add up to 300 rows for context.
+
+## JQL functions
+
+Trellis functions such as `descendantsOf` read Jira using your access. One function can name up to 500 issues. Start from a smaller parent or narrow the query if it reaches that limit.
+
+## Bulk edits, copies and sweeps
+
+Use **Check first** to see which changes Trellis can make. Edit fields accepts up to 10 field changes per run. Jira permissions and edit screens determine which changes are available for each issue.
+
+## Import
+
+Review the import preview and resolve mapping or permission errors before applying changes. If Jira stops an import partway through, check the results before retrying.
+
+## Planning, boards and milestones
+
+Planning features depend on the Jira fields and boards available on your site. If a sprint or team field is missing, check the site report and confirm the field appears on the issue’s edit screen.
+
+## Timesheets and payroll
+
+Time entered through Trellis is stored as Jira worklogs. Trellis can help teams collect, review and export time. It does not calculate wages or statutory overtime. A submitted week is protected inside Trellis. Jira can still allow its underlying worklogs to be changed.
+
+## When Jira is busy
+
+Trellis can pause and retry when Jira asks it to slow down. If a long operation stops, read its results and continue from the point Trellis reports.
+
+## Jira plans and project types
+
+Some planning features require Jira Premium or fields available only on certain sites. Use **Check this site** to see what’s available. Jira permissions govern what each signed-in user can view and edit.
+
+## Done means
+
+Trellis treats an issue as done when its workflow status is in Jira’s **Done** category. Counts may differ from Jira Plans when an issue has a Done status and no resolution.
+
+## Changes and removals
+
+Trellis announces planned removals in its release notes with dates and replacement guidance. Contact support if a workflow depends on a feature scheduled for removal.
