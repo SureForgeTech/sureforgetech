@@ -9,7 +9,7 @@ SureForge FM Data API is a free, open-source VS Code extension for FileMaker dev
 
 You can also build a web form on top of your FileMaker data, try it privately, and publish it so people can fill it in from a browser. Each answer becomes a record in FileMaker.
 
-The extension is free under the Apache-2.0 license and collects no usage data. There is no account to create: it talks only to your FileMaker server, or to your own proxy if you use one. On the Visual Studio Marketplace it is listed as **FileMaker Data API Tools** (publisher SureForgeTech).
+The extension is free under the Apache-2.0 license and collects no usage data. There is no account to create. It talks to your FileMaker server (or your own proxy), and, when you preview a web form, downloads the form app's packages from the public npm registry. On the Visual Studio Marketplace it is listed as **FileMaker Data API Tools** (publisher SureForgeTech).
 
 ## What's new in 1.11
 
@@ -25,7 +25,7 @@ Version 1.11 adds **web forms you can publish**:
 - Show a list page and a detail page of records, open to anyone with the link or to signed-in staff only.
 - Prepare the form for publishing. The published form keeps working after you close VS Code.
 
-Also new: the generated TypeScript client and the Record Viewer can now upload files to, and download files from, container fields.
+Also new: the generated TypeScript client can now upload files to and download files from container fields, and the Record Viewer can save a container field's file to a folder you choose.
 
 Version 1.10.1 fixed two safety issues. When you point a saved connection at a different server, proxy, account or database, its old password is cleared first, so it can never be sent to the new place. An AI tool can now only preview a record deletion; to delete a record, use **FileMaker: Delete Record** yourself.
 
@@ -34,6 +34,7 @@ Version 1.10.1 fixed two safety issues. When you point a saved connection at a d
 - **FileMaker Server with the Data API turned on** (in the Admin Console, under Connectors), reachable over HTTPS.
 - **A FileMaker account with the `fmrest` extended privilege** ("Access via FileMaker Data API"). Without it, sign-in fails as if the password were wrong.
 - **A server certificate your computer trusts**, or one you choose to trust when you connect (see [Certificates](#certificates)).
+- **For web forms: Node.js with npm installed.** The preview uses port 3000 on your computer, and the server you publish to needs Node.js 20 or later.
 - **VS Code 1.96 or newer** on macOS, Windows or Linux, with a folder open. Saved queries, schema snapshots, generated code and web forms are stored in that folder. Browser-only editors such as github.dev are not supported.
 
 <Aside type="caution">
@@ -166,10 +167,10 @@ You can turn a FileMaker layout into a web form that anyone can fill in from a b
    - turn on a **Confirmation email** with your own subject and message;
    - name one **Post-submission script** to run on each new record;
    - turn on **Record pages** to show a list page and a detail page of records.
-5. Select **Save and preview sample** to try the form in a private browser window with made-up data. No records are created.
+5. Select **Save and preview sample** to try the form in your web browser, on your computer only, with made-up data. No records are created.
 6. When you are ready to test with real data, select **Save to FileMaker**. VS Code names the connection, database and layout; choose **Enable FileMaker saves** to open the private form. Each submission now creates a real record.
 7. Run **FileMaker: Build a Portal**, pick your form and choose **Prepare for publishing**. This writes a deployment guide (`DEPLOY.md`) and a list of the settings your web server needs (`.env.example`) next to the generated app.
-8. Follow `DEPLOY.md` on your web server: copy the generated folder, fill in the settings, then build and start the app. It needs a server that runs Node.js behind HTTPS. Once it is running you can close VS Code; the form keeps working on its own.
+8. Follow `DEPLOY.md` on your web server: copy the generated app together with its saved forms (`DEPLOY.md` lists the folders), set the settings in your web server's environment rather than in a file, then build and start the app. It needs a server that runs Node.js behind HTTPS. Once it is running you can close VS Code; the form keeps working on its own.
 
 </Steps>
 
@@ -179,7 +180,7 @@ Run **FileMaker: Create FM Web App** again at any time to keep editing a saved f
 
 - **The form.** It checks each answer before sending. A multi-page form moves on only when the current page is filled in correctly, and going back keeps every answer. Hidden fields are not sent.
 - **File uploads.** The server refuses files that are too large or of a type you did not allow. Only a stored container field can take a file. Files never appear on a public page; only staff can reach them.
-- **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. Sending a form twice never creates two records.
+- **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. If a submission is resent, for example after a network hiccup, it never creates a second record.
 - **Record pages,** if you turn them on. A list page with search and paging, and a detail page for one record. They show only the fields and records your form allows, and you choose whether they are open to anyone with the link or to signed-in staff only.
 
 ### What your staff see
@@ -267,7 +268,7 @@ A project's own settings can make the extension stricter, for example by turning
 
 ## Your data and security
 
-- **No usage data.** Nothing is sent to the extension's authors. Requests go only to your FileMaker server or your proxy, and to an AI provider only if you turn AI features on.
+- **No usage data.** Nothing is sent to the extension's authors. Requests go to your FileMaker server or your proxy; to an AI provider only if you turn AI features on; and, when you start a web form preview, to the public npm registry to download the app's packages.
 - **Passwords stay in your computer's password store.** Logs, history and error details hide passwords and sign-in tokens.
 - **What is stored on your computer:** connection profiles (without passwords) in VS Code; saved queries, history and schema snapshots in your project. Snapshots, saved queries and the offline cache are not encrypted and contain internal names, so keep them out of public repositories.
 - **Risky actions ask first,** including deletes, bulk updates, scripts started from a web layout and running project plugins.
