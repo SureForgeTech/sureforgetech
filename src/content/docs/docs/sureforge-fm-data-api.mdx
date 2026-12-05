@@ -34,7 +34,7 @@ Version 1.10.1 fixed two safety issues. When you point a saved connection at a d
 - **FileMaker Server with the Data API turned on** (in the Admin Console, under Connectors), reachable over HTTPS.
 - **A FileMaker account with the `fmrest` extended privilege** ("Access via FileMaker Data API"). Without it, sign-in fails as if the password were wrong.
 - **A server certificate your computer trusts**, or one you choose to trust when you connect (see [Certificates](#certificates)).
-- **For web forms: Node.js with npm installed.** The preview uses port 3000 on your computer, and the server you publish to needs Node.js 20 or later.
+- **For web forms: Node.js with npm installed.** The preview uses port 3000 on your computer, and both your computer and the server you publish to need Node.js 20.9 or later.
 - **VS Code 1.96 or newer** on macOS, Windows or Linux, with a folder open. Saved queries, schema snapshots, generated code and web forms are stored in that folder. Browser-only editors such as github.dev are not supported.
 
 <Aside type="caution">
@@ -78,7 +78,7 @@ A **connection profile** holds the server address, the database name and how you
 
 </Steps>
 
-**Test Connection** checks three things in order and tells you which one failed: reaching the server, finding the database, and signing in. If the database name is wrong, the message lists the databases the server does host.
+In direct mode, **Test Connection** checks three things in order and tells you which one failed: reaching the server, finding the database, and signing in. If the database name is wrong, the message lists the databases the server does host.
 
 Other connection commands: **FileMaker: Connect**, **FileMaker: Disconnect**, **FileMaker: Edit Connection Profile** and **FileMaker: Remove Connection Profile**. The status bar shows which profile is active; select it to switch or disconnect. Removing a profile also deletes its saved queries and stored passwords.
 
@@ -180,7 +180,7 @@ Run **FileMaker: Create FM Web App** again at any time to keep editing a saved f
 
 - **The form.** It checks each answer before sending. A multi-page form moves on only when the current page is filled in correctly, and going back keeps every answer. Hidden fields are not sent.
 - **File uploads.** The server refuses files that are too large or of a type you did not allow. Only a stored container field can take a file. Files never appear on a public page; only staff can reach them.
-- **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. If a submission is resent, for example after a network hiccup, it never creates a second record.
+- **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. If a submission is resent, for example after a network hiccup, it does not create a second record while the app keeps running. After the app restarts, check FileMaker before resending a submission you are unsure about.
 - **Record pages,** if you turn them on. A list page with search and paging, and a detail page for one record. They show only the fields and records your form allows, and you choose whether they are open to anyone with the link or to signed-in staff only.
 
 ### What your staff see
@@ -197,7 +197,7 @@ You can set up several staff accounts on your web server, each with a role: **ed
 
 ### After each submission
 
-If you named a **Post-submission script**, it runs in FileMaker on the record just created. Only that one script can run; a visitor cannot ask for a different one. If the script fails, the record still stands and the form says so.
+If you named a **Post-submission script**, it runs in FileMaker on the record just created. Only that one script can run; a visitor cannot ask for a different one. If the script fails, the record still stands, but the visitor is not told, so check the script's results in FileMaker.
 
 ### A few things to know
 
