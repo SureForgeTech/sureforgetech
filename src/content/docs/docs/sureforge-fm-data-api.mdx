@@ -197,7 +197,7 @@ You can set up several staff accounts on your web server, each with a role: **ed
 
 ### After each submission
 
-If you named a **Post-submission script**, it runs in FileMaker on the record just created. Only that one script can run; a visitor cannot ask for a different one. If the script fails, the record still stands, but the visitor is not told, so check the script's results in FileMaker.
+If you named a **Post-submission script**, it runs in FileMaker on the record just created (in the published form only, not in the private preview). Only that one script can run; a visitor cannot ask for a different one. If the script fails, the record still stands, but the visitor is not told, so check the script's results in FileMaker.
 
 ### A few things to know
 
@@ -205,7 +205,7 @@ If you named a **Post-submission script**, it runs in FileMaker on the record ju
 - The published form signs in to FileMaker with its own account, set on your web server. Passwords live only in the server's settings, never in files or in the visitor's browser. Use a FileMaker account that can only do what the form needs.
 
 <Aside type="caution" title="Status">
-Web forms are new in 1.11. Publishing has been checked by an automated test against a stand-in FileMaker server, not yet across many real servers. Real hosting setups vary, so try your form end to end on your own server before you share it. FileMaker Cloud with Claris ID sign-in is not supported.
+Web forms are new in 1.11. Publishing has been checked by an automated test against a stand-in FileMaker server. It has not yet been tried by a person on a real web host or a real FileMaker server. Real hosting setups vary, so try your form end to end on your own server before you share it. FileMaker Cloud with Claris ID sign-in is not supported.
 </Aside>
 
 ## Schema snapshots, types and code
