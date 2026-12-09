@@ -87,6 +87,13 @@ These are directions, not commitments, and none of them has shipped:
 - An optional integration with the SureForge Agent runtime, where Studio could start, watch, stop and record a SureForge run. Studio is designed to work fully without it.
 - A signed desktop app, public packages, and Windows support.
 
+## Forthcoming execution modes
+
+- **Sandboxed.** The plan is to run supported agents in a separate virtual machine, with access limited to approved repositories and providers.
+- **Isolated.** The plan is to support work inside a disconnected environment. Agent changes will be held separately and checked before you choose whether to apply them to a new branch.
+
+The current local workspace is a separate Git working copy. The two forthcoming modes add a separate environment for running the agent. Availability depends on which agent and environment combinations pass testing.
+
 ## Follow progress or ask about access
 
 Studio is not available to download. To ask about access, give feedback, or follow its progress, contact us through [Support](/support/).
