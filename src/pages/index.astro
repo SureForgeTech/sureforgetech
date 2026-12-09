@@ -66,9 +66,13 @@ import { products } from '../data/portfolio.js';
         <section class="developer-tools" aria-labelledby="developer-tools-heading">
           <div class="section-heading"><div><p class="eyebrow">DEVELOPER TOOLS</p><h2 id="developer-tools-heading">Also from SureForgeTech</h2></div></div>
         <div class="product-grid" id="product-grid">{products.filter(product => !['policyforge', 'sureforge'].includes(product.id)).map(product => <article class="product-card product-card-compact" data-group={product.group} style={`--accent:${product.accent};--tint:${product.tint}`} aria-labelledby={`title-${product.id}`}>
-<div class="product-card-main"><div class="card-top"><span class="app-icon" role="img" aria-label={`${product.name} app icon`} style={`--icon-x:${product.icon}`}></span><span class="product-status">{product.status}</span></div>
+<div class="product-card-main"><div class="card-top"><span class="app-icon" role="img" aria-label={`${product.name} app icon`} style={product.iconSrc ? `background: url("${product.iconSrc}") center / contain no-repeat` : `--icon-x:${product.icon}`}></span><span class="product-status">{product.status}</span></div>
 <p class="product-family">SUREFORGE</p><h3 id={`title-${product.id}`}>{product.name}</h3><p class="product-kind">{product.kind}</p><p class="product-description">{product.summary}</p></div>
-<div class="product-card-footer"><span class="product-platform">{product.platform}</span><button class="explore-product" data-product={product.id} aria-label={`Explore SureForge ${product.name}`}>Explore <span aria-hidden="true">→</span></button></div>
+<div class="product-card-footer"><span class="product-platform">{product.platform}</span>{product.id === 'gateway' ? (
+  <a class="explore-product" href={`/products/${product.id}/`} data-product={product.id} aria-label={`Explore SureForge ${product.name}`}>Explore <span aria-hidden="true">→</span></a>
+) : (
+  <button class="explore-product" data-product={product.id} aria-label={`Explore SureForge ${product.name}`}>Explore <span aria-hidden="true">→</span></button>
+)}</div>
 </article>)}</div>
         </section>
         <noscript><p>Browse <a href="/docs/">product documentation</a> for details about the SureForge family.</p></noscript>

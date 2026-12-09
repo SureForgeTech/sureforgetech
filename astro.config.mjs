@@ -21,6 +21,7 @@ export default defineConfig({
         { label: 'Products', items: [
           { label: 'SureForge Agent', link: '/docs/sureforge/' },
           { label: 'SureForge Studio', link: '/docs/studio/' },
+          { label: 'SureForge Gateway', link: '/docs/gateway/' },
           { label: 'SureForge Policy', link: '/docs/policyforge/' },
           { label: 'SureForge Trellis', link: '/docs/trellisforge/' },
           { label: 'SureForge Capture', link: '/docs/bugnarrator/' },

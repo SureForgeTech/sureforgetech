@@ -7,6 +7,34 @@ const docsSlug = product.slug === 'sureforge-fm-alfred' ? 'sureforge-fm-snippets
 const structuredData = [{ '@type': 'SoftwareApplication', '@id': `${product.link}#software`, name: product.name, url: product.link, description: product.description, applicationCategory: 'DeveloperApplication', operatingSystem: product.platforms, publisher: { '@id': 'https://sureforgetech.com/#organization' } }];
 ---
 <SiteLayout title={`${product.name} — SureForgeTech`} description={product.description} structuredData={structuredData}>
-  <section class="wrap product-hero"><a class="back" href="/#products">← All products</a><div class="eyebrow" style="margin-top:32px">{product.category}</div><h1>{product.name}</h1><p class="lead">{product.description}</p></section>
-  <section class="wrap detail"><div><h2>About this product</h2><p class="plain">{product.name} is part of the <a href="/sureforge/">SureForge software family</a> from SureForgeTech.</p><p class="plain">This page is an initial portfolio overview. Product documentation, support, and availability details will be published here as they are ready.</p><p><a class="text-link" href={`/docs/${docsSlug}/`}>Browse product documentation →</a></p></div><aside><div class="eyebrow">Current information</div><p><strong>Status</strong><br />{product.status}</p><p><strong>Platform</strong><br />{product.platforms}</p><p><strong>Product family</strong><br />SureForge</p></aside></section>
+  <section class="wrap product-hero">
+    <a class="back" href="/#products">← All products</a>
+    <div class="eyebrow" style="margin-top:32px">{product.category}</div>
+    <h1>{product.name}</h1>
+    <p class="lead">{product.description}</p>
+  </section>
+  <section class="wrap detail">
+    <div>
+      {product.pilot ? <>
+        <h2>What the pilot covers</h2>
+        {product.pilot.details.map(paragraph => <p class="plain">{paragraph}</p>)}
+        <div class="actions">
+          <a class="button button-primary" href={product.pilot.inquiry}>Ask about the pilot</a>
+          <a class="text-link" href={`/docs/${docsSlug}/`}>Read the pilot guide →</a>
+        </div>
+      </> : <>
+        <h2>About this product</h2>
+        <p class="plain">{product.name} is part of the <a href="/sureforge/">SureForge software family</a> from SureForgeTech.</p>
+        <p class="plain">This page is an initial portfolio overview. Product documentation, support, and availability details will be published here as they are ready.</p>
+        <p><a class="text-link" href={`/docs/${docsSlug}/`}>Browse product documentation →</a></p>
+      </>}
+    </div>
+    <aside>
+      {product.iconSrc && <img src={product.iconSrc} width="84" height="84" alt="" />}
+      <div class="eyebrow">Current information</div>
+      <p><strong>Status</strong><br />{product.status}</p>
+      <p><strong>Platform</strong><br />{product.platforms}</p>
+      <p><strong>Product family</strong><br />SureForge</p>
+    </aside>
+  </section>
 </SiteLayout>

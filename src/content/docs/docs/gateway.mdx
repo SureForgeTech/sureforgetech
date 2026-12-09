@@ -1,0 +1,35 @@
+---
+title: SureForge Gateway pilot guide
+description: Plan a local pilot, test user and contract token limits, and troubleshoot model access for SureForge Gateway.
+---
+
+[SureForge Gateway](/products/gateway/) is a forthcoming pilot for government contractors, intended for early 2027. Timing may change. The pilot starts with a local model in an environment you own. You can plan for an on-site or disconnected deployment.
+
+## Plan a local pilot
+
+1. Set aside a test environment within your existing security boundaries. Choose an approved local model and make sure the model can run and be reached from Gateway inside that environment. For a disconnected pilot, have your team bring in the approved software and model files through its usual process before disconnecting.
+2. Name a pilot administrator and start with a small group of test users and two test contracts. A contract is the government contract or task order that funds the work. Use sample prompts and test data for the first round.
+3. For each test contract, record which models are approved, where prompts may go, and where logs, backups, and exports may go. Review these settings separately. Set token limits for both users and contracts.
+4. Start with a short request to the approved local model. Confirm the token use appears under the intended user and contract. Check the configured destinations and run the limit tests below before adding more pilot users or work.
+
+## Verify both token limits
+
+- **User limit.** Give one test user a small token limit and leave room under the test contract’s limit. Use short requests until Gateway shows **User token limit reached**. Confirm a second user with tokens left can still use the same contract.
+- **Contract limit.** Give a test contract a small token limit and leave room under each test user’s limit. Run requests against that contract until Gateway shows **Contract token limit reached**. Confirm another user with tokens left is also blocked on that contract and can still use a second test contract they are assigned to with tokens left.
+
+## Troubleshoot a request
+
+| What you see | What to do |
+| --- | --- |
+| **User token limit reached** | Tell your pilot administrator which user and contract you were using. The administrator can check that user’s recorded use and limit, then decide whether to adjust the user limit under your organization’s rules. |
+| **Contract token limit reached** | Pause requests for that contract and contact your pilot administrator. The administrator can check the shared usage and limit for that contract and work with the contract owner on any approved adjustment. |
+| **Model not allowed** | Check which contract and model you selected. Choose a model approved for that contract. The administrator can check the contract’s approved model list and prompt destination. |
+| **Local model connection fails** | Confirm the local model is running and selected. Ask the administrator to check the configured local address and verify that Gateway can reach the model inside the pilot environment. Retry with a short test prompt after the connection works. |
+
+## Use OpenCode locally
+
+The pilot supports OpenCode connecting directly to Gateway inside your local environment. Use the connection settings your pilot administrator gives you and select a model approved for your test contract. Run a short test prompt and ask the administrator to confirm that the token use appears under the right user and contract.
+
+## Contact
+
+[Email alan@sureforgetech.com about the SureForge Gateway pilot](mailto:alan@sureforgetech.com?subject=SureForge%20Gateway%20pilot) to discuss your local setup, contract accounting, or pilot evaluation.

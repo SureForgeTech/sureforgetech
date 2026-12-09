@@ -16,6 +16,7 @@ SureForgeTech builds practical software for the people who make, ship, secure, a
 | --- | --- | --- |
 | [SureForge Agent](https://sureforgetech.com/products/sureforge/) | AI coding-agent CLI for bounded development tasks, validation, and independent review. A human reviews results; it never merges code autonomously. | Developer preview · macOS and Linux |
 | [SureForge Studio](https://sureforgetech.com/products/studio/) | Multi-repository agent workstation for coordinating coding-agent sessions, execution, audit trails, stop/resume, and exportable work records. | Early development |
+| [SureForge Gateway](https://sureforgetech.com/products/gateway/) | Local AI for government contractors with token tracking and limits by user and contract. | Forthcoming pilot · Targeting early 2027, subject to change |
 | [SureForge Policy](https://sureforgetech.com/products/policyforge/) | Security and compliance automation for cloud environments that aggregates existing security-tool evidence and prepares control findings and assessment artifacts. | Proprietary |
 | [SureForge Trellis](https://sureforgetech.com/products/trellisforge/) | Jira Cloud app for editable work hierarchies, planning, saved views, and reporting, working through each person's own Jira permissions. | Product information in development |
 | [SureForge Capture (BugNarrator)](https://sureforgetech.com/products/bugnarrator/) | Local-first macOS narrated-testing app with searchable transcripts, screenshot timelines, and bug extraction. | Apache-2.0 · Free · macOS 14+ |
@@ -28,7 +29,7 @@ Product names may evolve. References to third-party products identify compatibil
 
 ## This repository
 
-This repository contains the corporate website and product portfolio. It is a lightweight Astro site with Astro Starlight documentation, deployed as a static site on Cloudflare Pages. The homepage uses the selected jade and steel identity, nine distinct product panels, purpose-based product discovery, and accessible product details. Product pages and documentation will grow as release information is ready.
+This repository contains the corporate website and product portfolio. It is a lightweight Astro site with Astro Starlight documentation, deployed as a static site on Cloudflare Pages. The homepage uses the selected jade and steel identity, product panels, purpose-based product discovery, and accessible product details. Product pages and documentation will grow as release information is ready.
 
 [Project memory](docs/project-memory.md) records the selected branding, product names, deployment setup, launch learnings, and open items for future work.
 
