@@ -136,7 +136,7 @@ export const products = [
     category: 'Developer productivity',
     status: 'Apache-2.0 · Free',
     description: 'A native macOS SSH client with host management, SFTP transfers, SSH keys, known-host trust checks, command snippets, and port forwarding. It is signed and notarized, includes a demo mode, and keeps your data in a local-first vault on your Mac.',
-    platforms: 'macOS',
+    platforms: 'macOS 13+',
     link: 'https://sureforgetech.com/products/terminal-workspace/',
     sourceRepo: 'https://github.com/SureForgeTech/sureforge-terminal',
     sourceLabel: 'Source on GitHub',

@@ -29,7 +29,7 @@ pnpm run check:discovery
 ### Live response header & HTTPS check (after deployment)
 
 ```sh
-for path in / /robots.txt /llms.txt /sitemap-index.xml /products/policyforge/ /docs/guides/product-comparison/; do
+for path in / /robots.txt /llms.txt /.well-known/security.txt /sitemap-index.xml /products/policyforge/ /docs/guides/product-comparison/; do
   echo "=== $path ==="
   curl -sSI "https://sureforgetech.com$path" | grep -iE '^(HTTP/|content-type:|strict-transport-security:|content-security-policy:|x-frame-options:|x-content-type-options:|referrer-policy:|location:)'
 done

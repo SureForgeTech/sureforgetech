@@ -1,8 +1,10 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
 
 const DIST = new URL('../dist/', import.meta.url);
+const DIST_DIR = fileURLToPath(DIST);
 const SITE = 'https://sureforgetech.com';
 const errors = [];
 
@@ -36,17 +38,52 @@ function expectedCanonical(relPath) {
   return `${SITE}/${relPath}`;
 }
 
+function parseRobotsGroups(text) {
+  const agentRules = new Map();
+  let currentAgents = [];
+  let seenRule = false;
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.replace(/#.*$/, '').trim();
+    if (!line) {
+      currentAgents = [];
+      seenRule = false;
+      continue;
+    }
+    const colon = line.indexOf(':');
+    if (colon === -1) continue;
+    const field = line.slice(0, colon).trim().toLowerCase();
+    const value = line.slice(colon + 1).trim();
+    if (field === 'user-agent') {
+      if (seenRule) {
+        currentAgents = [];
+        seenRule = false;
+      }
+      currentAgents.push(value);
+      if (!agentRules.has(value)) agentRules.set(value, []);
+    } else if (field === 'allow' || field === 'disallow') {
+      seenRule = true;
+      for (const agent of currentAgents) {
+        agentRules.get(agent).push(`${field}:${value}`);
+      }
+    }
+  }
+  return agentRules;
+}
+
 async function main() {
   // 1. Check robots.txt
   const robots = await readFile(new URL('robots.txt', DIST), 'utf8');
+  const robotsGroups = parseRobotsGroups(robots);
   for (const allowed of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot', 'Claude-User']) {
-    if (!robots.includes(`User-agent: ${allowed}`)) {
-      fail(`robots.txt missing allowed agent: ${allowed}`);
+    const rules = robotsGroups.get(allowed) ?? [];
+    if (!rules.includes('allow:/') || rules.includes('disallow:/')) {
+      fail(`robots.txt must allow ${allowed} (got ${JSON.stringify(rules)})`);
     }
   }
   for (const blocked of ['GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended', 'Bytespider', 'meta-externalagent']) {
-    if (!robots.includes(`User-agent: ${blocked}`)) {
-      fail(`robots.txt missing disallowed training crawler: ${blocked}`);
+    const rules = robotsGroups.get(blocked) ?? [];
+    if (!rules.includes('disallow:/') || rules.includes('allow:/')) {
+      fail(`robots.txt must disallow training crawler ${blocked} (got ${JSON.stringify(rules)})`);
     }
   }
   if (!robots.includes(`Sitemap: ${SITE}/sitemap-index.xml`)) {
@@ -119,7 +156,7 @@ async function main() {
   let checkedJsonLd = 0;
 
   for (const filePath of htmlFiles) {
-    const rel = relative(DIST.pathname, filePath);
+    const rel = relative(DIST_DIR, filePath);
     if (rel === '404.html') continue;
     checkedPages += 1;
 
