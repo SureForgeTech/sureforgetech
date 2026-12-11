@@ -42,11 +42,12 @@ const projects = [
   {
     name: 'SureForge CFR',
     repo: 'sureforge-cfr',
-    kind: 'Self-hosted regulations data service',
+    kind: 'Local regulation research for MCP and CLI',
     platform: 'Node.js · Docker',
     license: 'Apache-2.0',
-    summary: 'Title 38 of the Code of Federal Regulations as a searchable local index, served over MCP and an HTTP API. No telemetry.',
-    install: 'brew install sureforgetech/tap/sureforge-cfr',
+    summary: 'Search and cite U.S. Code of Federal Regulations titles from a local index over MCP, CLI, and HTTP. Defaults to Title 38 and supports syncing additional CFR titles via CFR_TITLES. No telemetry.',
+    install: 'npm install -g cfr-free',
+    store: { label: 'npm', href: 'https://www.npmjs.com/package/cfr-free' },
   },
   {
     name: 'SureForge Zendesk',
