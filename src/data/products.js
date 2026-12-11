@@ -1,7 +1,67 @@
 export const products = [
-  { name: 'SureForge Agent', slug: 'sureforge', category: 'Agent development', status: 'Developer preview', description: 'A local command-line tool for controlled AI-assisted software development. It assigns bounded tasks to coding agents, runs validation, requests independent review, and returns verified results to a human. It does not merge code autonomously and requires no hosted service.', platforms: 'macOS · Linux', link: 'https://sureforgetech.com/products/sureforge/' },
-  { name: 'SureForge Studio', slug: 'studio', category: 'Agent development', status: 'Early development', description: 'A standalone workstation for coordinating coding-agent sessions across multiple repositories, with a separate Git working copy for each task, edit approval, execution history, audit trails, stop and resume, and an exportable work record for each task. Sandboxed and Isolated execution are forthcoming. Isolated execution is designed for disconnected environments. Agent-to-agent handoff and optional SureForge Agent integration are also planned.', platforms: 'Desktop workstation', link: 'https://sureforgetech.com/products/studio/' },
-  { name: 'SureForge Policy', slug: 'policyforge', category: 'Compliance automation', status: 'Proprietary', description: 'A security and compliance automation platform for cloud and AWS GovCloud that aggregates evidence from existing security tools, evaluates controls, and prepares findings, system security plans, OSCAL 1.1.3 exports, and RMF assessment packages. It can import SureForge Agent run reports and delivery journals as evidence, recorded as operator diagnostics rather than signed attestations.', platforms: 'Web · CLI · Docker · Kubernetes · AWS ECS Fargate', link: 'https://sureforgetech.com/products/policyforge/' },
+  {
+    name: 'SureForge Agent',
+    slug: 'sureforge',
+    category: 'Agent development',
+    status: 'Developer preview',
+    description: 'A local command-line tool for controlled AI-assisted software development. It assigns bounded tasks to coding agents, runs validation, requests independent review, and returns verified results to a human. It does not merge code autonomously and requires no hosted service.',
+    platforms: 'macOS · Linux',
+    link: 'https://sureforgetech.com/products/sureforge/',
+    faqs: [
+      {
+        question: 'Does SureForge Agent merge code automatically?',
+        answer: 'No. SureForge Agent runs a bounded task, executes deterministic checks, requests an independent review, and returns verified results to a human. Your repository host and branch protection control merges.',
+      },
+      {
+        question: 'Does SureForge Agent require a hosted service?',
+        answer: 'No. The developer preview runs locally on macOS and Linux with no hosted service required.',
+      },
+    ],
+  },
+  {
+    name: 'SureForge Studio',
+    slug: 'studio',
+    category: 'Agent development',
+    status: 'Early development',
+    description: 'A standalone workstation for coordinating coding-agent sessions across multiple repositories, with a separate Git working copy for each task, edit approval, execution history, audit trails, stop and resume, and an exportable work record for each task. Sandboxed and Isolated execution are forthcoming. Isolated execution is designed for disconnected environments. Agent-to-agent handoff and optional SureForge Agent integration are also planned.',
+    platforms: 'Desktop workstation',
+    link: 'https://sureforgetech.com/products/studio/',
+    faqs: [
+      {
+        question: 'How does SureForge Studio isolate tasks across repositories?',
+        answer: 'Each task runs in a separate Git working copy with edit approval, execution history, audit trails, stop and resume, and an exportable work record.',
+      },
+      {
+        question: 'Are Sandboxed and Isolated execution available today?',
+        answer: 'No. SureForge Studio is in early development, and Sandboxed and Isolated execution modes are forthcoming.',
+      },
+    ],
+  },
+  {
+    name: 'SureForge Policy',
+    slug: 'policyforge',
+    category: 'Compliance automation',
+    status: 'Proprietary',
+    description: 'A security and compliance automation platform for cloud and AWS GovCloud that aggregates evidence from existing security tools, evaluates controls, and prepares findings, system security plans, OSCAL 1.1.3 exports, and RMF assessment packages. It can import SureForge Agent run reports and delivery journals as evidence, recorded as operator diagnostics rather than signed attestations.',
+    platforms: 'Web · CLI · Docker · Kubernetes · AWS ECS Fargate',
+    link: 'https://sureforgetech.com/products/policyforge/',
+    sourceRepo: 'https://github.com/SureForgeTech/sureforge-policy-public',
+    sourceLabel: 'Public architecture & demo repo',
+    faqs: [
+      {
+        question: 'Where can SureForge Policy run?',
+        answer: 'SureForge Policy runs in your own environment, including cloud, AWS GovCloud, and air-gapped networks, via Web, CLI, Docker, Kubernetes, or AWS ECS Fargate.',
+      },
+      {
+        question: 'How is AI governed inside SureForge Policy?',
+        answer: 'AI drafts cite their supporting evidence, a named person approves each update, and every step is recorded in an audit log. AI can be locked to FedRAMP-authorized providers such as AWS Bedrock in GovCloud or to self-hosted models.',
+      },
+      {
+        question: 'What compliance export formats does SureForge Policy support?',
+        answer: 'SureForge Policy exports to OSCAL 1.1.3, DoD eMASS, and CSV, and prepares findings, system security plans, and RMF assessment packages.',
+      },
+    ],
+  },
   {
     name: 'SureForge Gateway',
     slug: 'gateway',
@@ -19,11 +79,130 @@ export const products = [
       ],
       inquiry: 'mailto:alan@sureforgetech.com?subject=SureForge%20Gateway%20pilot',
     },
+    faqs: [
+      {
+        question: 'When is the SureForge Gateway pilot targeted?',
+        answer: 'The pilot is targeted for early 2027, subject to change. It is not publicly downloadable yet.',
+      },
+      {
+        question: 'Can different contracts enforce different AI routing rules?',
+        answer: 'Yes. Each government contract or task order can set separate rules for approved models, prompt destinations, token limits, and where logs, backups, and exports are stored.',
+      },
+    ],
   },
-  { name: 'SureForge Trellis', slug: 'trellisforge', category: 'Planning and workflow', status: 'Product information in development', description: 'An Atlassian Forge app for Jira Cloud that organizes work as an editable hierarchy, with saved views, inline editing, planning timelines, charts, imports and exports, personal work views, and optional time and planning modules. It works through each person\'s own Jira permissions, with a few documented exceptions for time approval and scheduled jobs.', platforms: 'Jira Cloud', link: 'https://sureforgetech.com/products/trellisforge/' },
-  { name: 'SureForge Capture (BugNarrator)', slug: 'bugnarrator', category: 'Testing and feedback', status: 'Apache-2.0 · Free', description: 'A local-first macOS menu bar app for narrated software testing. It creates searchable transcripts with screenshot timeline markers, helps extract multiple bugs from a recording session, supports optional local transcription and bring-your-own AI providers, and exports results.', platforms: 'macOS 14+', link: 'https://sureforgetech.com/products/bugnarrator/' },
-  { name: 'SureForge Terminal', slug: 'terminal-workspace', category: 'Developer productivity', status: 'Product information in development', description: 'A native macOS SSH client with host management, SFTP transfers, SSH keys, known-host trust checks, command snippets, and port forwarding. It is signed and notarized, includes a demo mode, and keeps your data in a local-first vault on your Mac.', platforms: 'macOS', link: 'https://sureforgetech.com/products/terminal-workspace/' },
-  { name: 'SureForge FM Data API', slug: 'sureforge-fm-data-api', category: 'Developer productivity', status: 'Apache-2.0 · Free and open source', description: 'A VS Code extension for FileMaker developers. Find, edit and export records, track layout changes, generate TypeScript code, and build and publish web forms that save straight into FileMaker.', platforms: 'Visual Studio Code', link: 'https://sureforgetech.com/products/sureforge-fm-data-api/' },
-  { name: 'SureForge FM Snippets', slug: 'sureforge-fm-alfred', category: 'Developer productivity', status: 'Apache-2.0 · Free', description: 'A collection of FileMaker development productivity snippets for Alfred on macOS, including short triggers such as ;fmlet, ;fmcase, ;fmjsonsetelement, and ;fmsql. Requires Alfred Powerpack. This is an unofficial community tool and is not affiliated with Claris or FileMaker.', platforms: 'Alfred · macOS', link: 'https://sureforgetech.com/products/sureforge-fm-alfred/' },
-  { name: 'SureForge Flow', slug: 'flowforge', category: 'Application platform', status: 'In development', description: 'A platform for building and running multi-tenant applications, with control and runtime planes, a tenant directory, application metadata, deployment management, and SSO support. AI mode and optional PostgreSQL persistence are part of the design; durable audit logging and attachment storage remain in progress. Templates for HIPAA-sensitive applications apply stricter defaults; this is not a compliance certification.', platforms: 'Deployable server software', link: 'https://sureforgetech.com/products/flowforge/' }
+  {
+    name: 'SureForge Trellis',
+    slug: 'trellisforge',
+    category: 'Planning and workflow',
+    status: 'Product information in development',
+    description: 'An Atlassian Forge app for Jira Cloud that organizes work as an editable hierarchy, with saved views, inline editing, planning timelines, charts, imports and exports, personal work views, and optional time and planning modules. It works through each person\'s own Jira permissions, with a few documented exceptions for time approval and scheduled jobs.',
+    platforms: 'Jira Cloud',
+    link: 'https://sureforgetech.com/products/trellisforge/',
+    faqs: [
+      {
+        question: 'How does SureForge Trellis handle Jira permissions?',
+        answer: 'SureForge Trellis works through each user\'s own Jira permissions, with a small set of documented exceptions for time approval and scheduled jobs.',
+      },
+      {
+        question: 'What platform does SureForge Trellis run on?',
+        answer: 'SureForge Trellis is an Atlassian Forge app built for Jira Cloud.',
+      },
+    ],
+  },
+  {
+    name: 'SureForge Capture (BugNarrator)',
+    slug: 'bugnarrator',
+    category: 'Testing and feedback',
+    status: 'Apache-2.0 · Free',
+    description: 'A local-first macOS menu bar app for narrated software testing. It creates searchable transcripts with screenshot timeline markers, helps extract multiple bugs from a recording session, supports optional local transcription and bring-your-own AI providers, and exports results.',
+    platforms: 'macOS 14+',
+    link: 'https://sureforgetech.com/products/bugnarrator/',
+    sourceRepo: 'https://github.com/SureForgeTech/sureforge-capture',
+    sourceLabel: 'Source on GitHub',
+    faqs: [
+      {
+        question: 'Is SureForge Capture free and open source?',
+        answer: 'Yes. SureForge Capture (BugNarrator) is free and licensed under Apache-2.0, with source code and releases published on GitHub.',
+      },
+      {
+        question: 'Can SureForge Capture run transcription locally?',
+        answer: 'Yes. It is local-first on macOS 14+ and supports optional local transcription as well as bring-your-own AI providers.',
+      },
+    ],
+  },
+  {
+    name: 'SureForge Terminal',
+    slug: 'terminal-workspace',
+    category: 'Developer productivity',
+    status: 'Apache-2.0 · Free',
+    description: 'A native macOS SSH client with host management, SFTP transfers, SSH keys, known-host trust checks, command snippets, and port forwarding. It is signed and notarized, includes a demo mode, and keeps your data in a local-first vault on your Mac.',
+    platforms: 'macOS',
+    link: 'https://sureforgetech.com/products/terminal-workspace/',
+    sourceRepo: 'https://github.com/SureForgeTech/sureforge-terminal',
+    sourceLabel: 'Source on GitHub',
+    faqs: [
+      {
+        question: 'Where does SureForge Terminal store SSH hosts and workspace data?',
+        answer: 'SureForge Terminal keeps your hosts, snippets, and workspace data in a local-first vault on your Mac.',
+      },
+      {
+        question: 'How is SureForge Terminal distributed?',
+        answer: 'It is open source under Apache-2.0, signed and notarized for macOS, and available on GitHub and via the SureForgeTech Homebrew tap.',
+      },
+    ],
+  },
+  {
+    name: 'SureForge FM Data API',
+    slug: 'sureforge-fm-data-api',
+    category: 'Developer productivity',
+    status: 'Apache-2.0 · Free and open source',
+    description: 'A VS Code extension for FileMaker developers. Find, edit and export records, track layout changes, generate TypeScript code, and build and publish web forms that save straight into FileMaker.',
+    platforms: 'Visual Studio Code',
+    link: 'https://sureforgetech.com/products/sureforge-fm-data-api/',
+    sourceRepo: 'https://github.com/SureForgeTech/sureforge-fm-data-api',
+    sourceLabel: 'Source on GitHub',
+    store: { label: 'VS Code Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=SureForgeTech.filemaker-data-api-tools' },
+    faqs: [
+      {
+        question: 'Where can I install SureForge FM Data API?',
+        answer: 'You can install it from the Visual Studio Code Marketplace or inspect the Apache-2.0 source code on GitHub.',
+      },
+    ],
+  },
+  {
+    name: 'SureForge FM Snippets',
+    slug: 'sureforge-fm-alfred',
+    category: 'Developer productivity',
+    status: 'Apache-2.0 · Free',
+    description: 'A collection of FileMaker development productivity snippets for Alfred on macOS, including short triggers such as ;fmlet, ;fmcase, ;fmjsonsetelement, and ;fmsql. Requires Alfred Powerpack. This is an unofficial community tool and is not affiliated with Claris or FileMaker.',
+    platforms: 'Alfred · macOS',
+    link: 'https://sureforgetech.com/products/sureforge-fm-alfred/',
+    sourceRepo: 'https://github.com/SureForgeTech/sureforge-fm-snippets',
+    sourceLabel: 'Source on GitHub',
+    faqs: [
+      {
+        question: 'What is required to use SureForge FM Snippets?',
+        answer: 'It requires Alfred with Powerpack on macOS. It is an unofficial Apache-2.0 community tool and is not affiliated with Claris or FileMaker.',
+      },
+    ],
+  },
+  {
+    name: 'SureForge Flow',
+    slug: 'flowforge',
+    category: 'Application platform',
+    status: 'In development',
+    description: 'A platform for building and running multi-tenant applications, with control and runtime planes, a tenant directory, application metadata, deployment management, and SSO support. AI mode and optional PostgreSQL persistence are part of the design; durable audit logging and attachment storage remain in progress. Templates for HIPAA-sensitive applications apply stricter defaults; this is not a compliance certification.',
+    platforms: 'Deployable server software',
+    link: 'https://sureforgetech.com/products/flowforge/',
+    faqs: [
+      {
+        question: 'Is SureForge Flow HIPAA certified?',
+        answer: 'No. Templates for HIPAA-sensitive applications apply stricter technical defaults, but that is not a compliance certification.',
+      },
+      {
+        question: 'What is the current availability of SureForge Flow?',
+        answer: 'SureForge Flow is in development and is not publicly downloadable yet.',
+      },
+    ],
+  },
 ];

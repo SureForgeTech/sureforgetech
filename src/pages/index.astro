@@ -1,8 +1,22 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { products } from '../data/portfolio.js';
+const homeFaqs = [
+  {
+    question: 'What does SureForge Policy do?',
+    answer: 'SureForge Policy (Policy Forge) collects evidence from existing security tools, maps it to compliance requirements, drafts cited updates for a named person to approve, and exports to OSCAL, DoD eMASS, and CSV.',
+  },
+  {
+    question: 'Can SureForge Policy run in AWS GovCloud or air-gapped networks?',
+    answer: 'Yes. SureForge Policy runs in your own environment, including AWS GovCloud and air-gapped networks, and AI can be locked to FedRAMP-authorized providers such as AWS Bedrock in GovCloud or to self-hosted models.',
+  },
+  {
+    question: 'How does SureForgeTech govern AI across its products?',
+    answer: 'Across the SureForge family, AI drafts cite their sources, a named person approves changes before they are accepted, and every step is recorded in an inspectable audit log.',
+  },
+];
 ---
-<SiteLayout>
+<SiteLayout faqs={homeFaqs}>
 
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="shell hero-layout">
@@ -120,6 +134,28 @@ import { products } from '../data/portfolio.js';
     <section class="approach shell" id="about" aria-labelledby="about-heading">
       <div class="approach-title"><p class="eyebrow">FOUNDER</p><h2 id="about-heading">Alan Deffenderfer</h2></div>
       <div class="approach-copy"><p class="large-copy">Alan Deffenderfer, founder (full time).</p><p>Alan is a federal cloud security and compliance practitioner. He previously worked with many groups at a large U.S. federal systems integrator on NIST RMF and FedRAMP authorizations and secure delivery. He built SureForge Policy and SureForge.</p><p class="detail-note">SureForge Policy has been demoed to the CISO and CTO of a large U.S. federal systems integrator and to security officers and system owners.</p></div>
+    </section>
+
+    <section class="approach shell home-faq" id="faq" aria-labelledby="faq-heading">
+      <div class="approach-title">
+        <p class="eyebrow">BUYER FAQ</p>
+        <h2 id="faq-heading">Common <em>questions.</em></h2>
+        <div class="approach-links">
+          <a href="/docs/guides/governed-ai/">Governed AI guide <span aria-hidden="true">→</span></a>
+          <a href="/docs/guides/evidence-automation/">Evidence automation <span aria-hidden="true">→</span></a>
+          <a href="/docs/guides/product-comparison/">Compare products <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="approach-copy home-faq-copy">
+        <dl class="faq-list">
+          {homeFaqs.map(entry => (
+            <div class="faq-item">
+              <dt>{entry.question}</dt>
+              <dd>{entry.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
 
     <section class="resources" id="contact" aria-labelledby="resources-heading">

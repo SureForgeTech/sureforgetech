@@ -1,9 +1,45 @@
 ---
 import '../styles/corporate.css';
-const { title = 'SureForgeTech — Governed AI for regulated teams', description = 'SureForgeTech builds governed AI for regulated teams. SureForge Policy (Policy Forge) pulls evidence from existing security tools, maps it to each compliance requirement, and drafts cited updates a named person approves.', structuredData = [] } = Astro.props;
+const {
+  title = 'SureForgeTech — Governed AI for regulated teams',
+  description = 'SureForgeTech builds governed AI for regulated teams. SureForge Policy (Policy Forge) pulls evidence from existing security tools, maps it to each compliance requirement, and drafts cited updates a named person approves.',
+  structuredData = [],
+  breadcrumbs = [],
+  faqs = [],
+} = Astro.props;
 const site = 'https://sureforgetech.com';
-const publisher = { '@type': 'Organization', '@id': `${site}/#organization`, name: 'SureForgeTech', url: site, logo: `${site}/brand/logo-transparent.png`, sameAs: ['https://github.com/SureForgeTech'] };
-const schema = { '@context': 'https://schema.org', '@graph': [publisher, { '@type': 'WebSite', '@id': `${site}/#website`, name: 'SureForgeTech', alternateName: 'SureForge', url: site, publisher: { '@id': publisher['@id'] } }, ...structuredData] };
+const canonicalUrl = new URL(Astro.url.pathname, site).toString();
+const ogImage = `${site}/brand/logo-transparent.png`;
+const publisher = { '@type': 'Organization', '@id': `${site}/#organization`, name: 'SureForgeTech', url: site, logo: ogImage, sameAs: ['https://github.com/SureForgeTech'] };
+const extraGraph = [];
+if (breadcrumbs.length > 0) {
+  extraGraph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(crumb.item, site).toString(),
+    })),
+  });
+}
+if (faqs.length > 0) {
+  extraGraph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    url: canonicalUrl,
+    mainEntity: faqs.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  });
+}
+const schema = { '@context': 'https://schema.org', '@graph': [publisher, { '@type': 'WebSite', '@id': `${site}/#website`, name: 'SureForgeTech', alternateName: 'SureForge', url: site, publisher: { '@id': publisher['@id'] } }, ...extraGraph, ...structuredData] };
 
 ---
 <!doctype html>
@@ -15,16 +51,25 @@ const schema = { '@context': 'https://schema.org', '@graph': [publisher, { '@typ
 <meta name="msvalidate.01" content="1C9A6CB682DAA87F3A6596E83C4605DC" />
 <meta name="theme-color" content="#073d32" />
 <title>{title}</title>
-<link rel="canonical" href={new URL(Astro.url.pathname, 'https://sureforgetech.com')} />
+<link rel="canonical" href={canonicalUrl} />
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
 <link rel="icon" sizes="any" href="/brand/favicon.ico" />
 <link rel="apple-touch-icon" href="/brand/favicon-180.png" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="SureForgeTech" />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={new URL(Astro.url.pathname, 'https://sureforgetech.com')} />
-<meta property="og:image" content="https://sureforgetech.com/brand/logo-transparent.png" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1774" />
+<meta property="og:image:height" content="887" />
+<meta property="og:image:alt" content="SureForgeTech logo" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content="SureForgeTech logo" />
 <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u003c')} />
 </head>
 <body>
