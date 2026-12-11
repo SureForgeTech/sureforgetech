@@ -1,0 +1,75 @@
+# SureForgeTech
+
+> SureForgeTech builds governed AI and developer tools for regulated teams. Its flagship product, SureForge Policy (Policy Forge), collects evidence from existing security tools, maps it to compliance requirements, and drafts cited updates for a named human to approve.
+
+Site: https://sureforgetech.com/
+GitHub: https://github.com/SureForgeTech
+Support: https://sureforgetech.com/support/
+Security policy: https://sureforgetech.com/.well-known/security.txt
+
+## URL conventions
+
+- Product overview pages live at `https://sureforgetech.com/products/<slug>/` and summarize purpose, platform, availability, and buyer FAQs.
+- Technical documentation and guides live at `https://sureforgetech.com/docs/` and remain distinct from product overview pages.
+- Open-source repositories and installation commands are listed at `https://sureforgetech.com/open-source/`.
+
+## Guides and comparison
+
+- Governed AI for regulated teams: https://sureforgetech.com/docs/guides/governed-ai/
+- Compliance evidence automation: https://sureforgetech.com/docs/guides/evidence-automation/
+- Product comparison (availability, platforms, source links): https://sureforgetech.com/docs/guides/product-comparison/
+- What is SureForge?: https://sureforgetech.com/sureforge/
+
+## Core products
+
+- **SureForge Policy (Policy Forge)** — Proprietary, working product. Security and compliance evidence automation for cloud, AWS GovCloud, and air-gapped networks; exports to OSCAL 1.1.3, DoD eMASS, and CSV.
+  - Product: https://sureforgetech.com/products/policyforge/
+  - Docs: https://sureforgetech.com/docs/policyforge/
+  - Public architecture & demo repo: https://github.com/SureForgeTech/sureforge-policy-public
+- **SureForge Agent** — Developer preview. Local CLI for bounded coding-agent work contracts, validation, and independent review on macOS and Linux (does not merge code autonomously).
+  - Product: https://sureforgetech.com/products/sureforge/
+  - Docs: https://sureforgetech.com/docs/sureforge/
+- **SureForge Studio** — Early development. Desktop workstation for coordinating coding-agent sessions across repositories with isolated Git working copies, edit approvals, and audit trails.
+  - Product: https://sureforgetech.com/products/studio/
+  - Docs: https://sureforgetech.com/docs/studio/
+- **SureForge Gateway** — Forthcoming pilot (targeting early 2027, subject to change). Local or disconnected AI gateway for government contractors with token limits and routing rules per user and contract.
+  - Product: https://sureforgetech.com/products/gateway/
+  - Docs: https://sureforgetech.com/docs/gateway/
+- **SureForge Trellis** — Product information in development. Atlassian Forge app for Jira Cloud with editable hierarchies, planning timelines, charts, and optional time and planning modules.
+  - Product: https://sureforgetech.com/products/trellisforge/
+  - Docs: https://sureforgetech.com/docs/trellisforge/
+- **SureForge Flow** — In development. Multi-tenant application platform with control and runtime planes, tenant directory, deployment management, and SSO support.
+  - Product: https://sureforgetech.com/products/flowforge/
+  - Docs: https://sureforgetech.com/docs/flowforge/
+
+## Open-source developer tools
+
+- **SureForge Capture (BugNarrator)** — Free, Apache-2.0 (macOS 14+). Narrated software testing with transcripts, screenshot markers, and bug extraction.
+  - Product: https://sureforgetech.com/products/bugnarrator/
+  - Docs: https://sureforgetech.com/docs/bugnarrator/
+  - Source: https://github.com/SureForgeTech/sureforge-capture
+- **SureForge Terminal** — Free, Apache-2.0 (macOS 13+; signed and notarized). Native macOS SSH/SFTP client with local-first vault, snippets, and port forwarding.
+  - Product: https://sureforgetech.com/products/terminal-workspace/
+  - Docs: https://sureforgetech.com/docs/terminal-workspace/
+  - Source: https://github.com/SureForgeTech/sureforge-terminal
+- **SureForge FM Data API** — Free, Apache-2.0 (Visual Studio Code). Extension for FileMaker Data API queries, schema diffs, TypeScript generation, and web forms.
+  - Product: https://sureforgetech.com/products/sureforge-fm-data-api/
+  - Docs: https://sureforgetech.com/docs/sureforge-fm-data-api/
+  - Source: https://github.com/SureForgeTech/sureforge-fm-data-api
+  - Listing: https://marketplace.visualstudio.com/items?itemName=SureForgeTech.filemaker-data-api-tools
+- **SureForge FM Snippets** — Free, Apache-2.0 (Alfred on macOS). FileMaker development snippets for Alfred Powerpack. Unofficial; not affiliated with Claris.
+  - Product: https://sureforgetech.com/products/sureforge-fm-alfred/
+  - Docs: https://sureforgetech.com/docs/sureforge-fm-snippets/
+  - Source: https://github.com/SureForgeTech/sureforge-fm-snippets
+- **SureForge CFR (`cfr-free`)** — Free, Apache-2.0 (Node.js, Docker). Local U.S. Code of Federal Regulations search over MCP, CLI, and HTTP with no telemetry. Published npm release covers Title 38; multi-title support is on `main`.
+  - Listing: https://www.npmjs.com/package/cfr-free
+  - Source: https://github.com/SureForgeTech/sureforge-cfr
+- **SureForge Zendesk** — Free, Apache-2.0 (Node.js). OAuth-only MCP server for Zendesk Support. Not affiliated with Zendesk.
+  - Source: https://github.com/SureForgeTech/sureforge-zendesk
+- **SureForge 1min** — Free, Apache-2.0 (Node.js). OpenAI-compatible gateway for 1min.ai. Not affiliated with 1min.ai.
+  - Source: https://github.com/SureForgeTech/sureforge-1min
+
+## Contact
+
+- Email: alan@sureforgetech.com
+- Vulnerability reports: https://github.com/SureForgeTech/sureforgetech/security/advisories/new

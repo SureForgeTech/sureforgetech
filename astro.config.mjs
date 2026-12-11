@@ -12,6 +12,11 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/SureForgeTech' }],
       sidebar: [
         { label: 'Welcome', link: '/docs/' },
+        { label: 'Guides', items: [
+          { label: 'Governed AI for regulated teams', link: '/docs/guides/governed-ai/' },
+          { label: 'Compliance evidence automation', link: '/docs/guides/evidence-automation/' },
+          { label: 'Product comparison', link: '/docs/guides/product-comparison/' }
+        ] },
         { label: 'Legal and security', items: [
           { label: 'Trellis privacy', link: '/docs/trellis-privacy/' },
           { label: 'Privacy (draft)', link: '/docs/privacy-draft/' },

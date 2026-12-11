@@ -1,3 +1,35 @@
+# This file is maintained in the site's repository.
+# Search indexing and user-requested AI answers may crawl public pages.
+# The named AI training crawlers below are disallowed. Google-Extended also
+# controls Gemini Apps grounding, so it stays disallowed to opt out of training.
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: Diffbot
+User-agent: cohere-ai
+User-agent: MistralAI-Training
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: omgili
+Disallow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://sureforgetech.com/sitemap-index.xml

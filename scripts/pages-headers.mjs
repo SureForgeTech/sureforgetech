@@ -81,6 +81,14 @@ async function writePagesHeaders({ dir }) {
       '/.well-known/security.txt',
       '  Content-Type: text/plain; charset=utf-8',
     ],
+    [
+      '/robots.txt',
+      '  Content-Type: text/plain; charset=utf-8',
+    ],
+    [
+      '/llms.txt',
+      '  Content-Type: text/plain; charset=utf-8',
+    ],
   ];
   // https://developers.cloudflare.com/pages/configuration/headers/#attach-a-header
   if (rules.length > 100 || rules.flat().some((line) => line.length > 2000)) {

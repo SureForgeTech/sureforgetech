@@ -74,10 +74,21 @@ const projects = [
     summary: 'Public architecture, trust and demo material for SureForge Policy. The product itself is proprietary.',
   },
 ];
+const description = 'Free and open-source developer tools from SureForgeTech, including SureForge Capture, SureForge Terminal, SureForge FM Data API, SureForge FM Snippets, SureForge CFR, SureForge Zendesk, and SureForge 1min.';
+const breadcrumbs = [
+  { name: 'Home', item: '/' },
+  { name: 'Open source', item: '/open-source/' },
+];
 ---
-<SiteLayout title="Open source — SureForgeTech">
+<SiteLayout title="Open source — SureForgeTech" description={description} breadcrumbs={breadcrumbs}>
   <section class="wrap product-hero">
-    <div class="eyebrow">OPEN SOURCE</div>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Open source</li>
+      </ol>
+    </nav>
+    <div class="eyebrow product-eyebrow">OPEN SOURCE</div>
     <h1>Open source projects</h1>
     <p class="lead">These SureForgeTech projects are free and open source. The code, issues and releases live on GitHub. To report a bug or ask for a feature, open an issue in the project's repository.</p>
     <div class="actions">
