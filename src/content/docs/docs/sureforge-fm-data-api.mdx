@@ -168,7 +168,7 @@ You can turn a FileMaker layout into a web form that anyone can fill in from a b
    - add **Pages** to split a long form, and move fields between them;
    - use **Show this field only when** so a field appears only when another answer matches;
    - add a file field that saves into a container field, with a size limit and allowed file types;
-   - use **Related rows** to collect items such as phone numbers or email addresses and save them with the parent record. The FileMaker account needs permission to create records in the related tables;
+   - use **Related rows** to collect items such as phone numbers or email addresses and save them with the parent record. The FileMaker account needs permission to create records in the related tables. Preview saves for related rows need a direct Data API connection;
    - turn on a **Confirmation email** with your own subject and message;
    - name one **Post-submission script** to run on each new record;
    - turn on **Record pages** to show a list page and a detail page of records.
@@ -179,13 +179,13 @@ You can turn a FileMaker layout into a web form that anyone can fill in from a b
 
 </Steps>
 
-You can also start from **FileMaker: Build a Portal**. Choose a starter, then **Create or resume the app**. **Export app** saves an editable copy of the app for you to use outside VS Code.
+You can also start from **FileMaker: Build a Portal**. Choose a starter, then **Create or resume the app**. In the form editor, choose **Advanced tools → Export app** to export the editable app. **Build a Portal** offers **Export app scaffold** for the saved app.
 
 ### What your visitors see
 
 - **The form.** It checks each answer before sending. A multi-page form moves on only when the current page is filled in correctly, and going back keeps every answer. Hidden fields are not sent.
 - **File uploads.** The server refuses files that are too large or of a type you did not allow. Only a stored container field can take a file. Files never appear on a public page; only staff can reach them.
-- **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. If a submission is resent, for example after a network hiccup, it does not create a second record while the app keeps running. After the app restarts, check FileMaker before resending a submission you are unsure about.
+- **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. Recent submission receipts can prevent a retry from creating a duplicate. Receipt history is limited and resets when the app restarts. If a submission may already have been saved, check FileMaker before resending it.
 - **Record pages,** if you turn them on. A list page with search and paging, and a detail page for one record. They show only the fields and records your form allows, and you choose whether they are open to anyone with the link or to signed-in staff only.
 
 ### What your staff see
