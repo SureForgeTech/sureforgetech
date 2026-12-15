@@ -11,9 +11,9 @@
     "check:discovery": "node scripts/check-discovery.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.13"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "parse5": "7.3.0"
