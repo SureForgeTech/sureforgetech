@@ -11,23 +11,13 @@ You can also build a web form on top of your FileMaker data, try it privately, a
 
 The extension is free under the Apache-2.0 license and collects no usage data. There is no account to create. It talks to your FileMaker server (or your own proxy), and, when you preview a web form, downloads the form app's packages from the public npm registry. On the Visual Studio Marketplace it is listed as **FileMaker Data API Tools** (publisher SureForgeTech).
 
-## What's new in 1.11
+## Current Marketplace release
 
-Version 1.11 adds **web forms you can publish**:
+The [Visual Studio Marketplace listing](https://marketplace.visualstudio.com/items?itemName=SureForgeTech.filemaker-data-api-tools) offers version **1.12.1**. Install it there, or read the [official User Guide for 1.12.1](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.12.1/extension/docs/USER_GUIDE.md) for the full command reference.
 
-- Start from a ready-made form or from your own FileMaker fields.
-- Split a long form into pages, and show a field only when another answer matches.
-- Let visitors attach a file. It is saved into a FileMaker container field.
-- Send a confirmation email to the person who filled in the form.
-- Run one FileMaker script that you choose after each new submission.
-- Try the form privately before anyone else sees it.
-- Give your team a signed-in staff area to list, edit and export submissions, with a status board and several staff accounts.
-- Show a list page and a detail page of records, open to anyone with the link or to signed-in staff only.
-- Prepare the form for publishing. The published form keeps working after you close VS Code.
+The 1.12 release series adds related rows on forms, preserves FileMaker controls such as radio buttons, checkbox sets and date pickers, and masks inputs for fields set to conceal their contents. Staff can edit or clear dates, and record pages and staff exports show dates as `YYYY-MM-DD`. It also adds the Web Portal Guide and a way to [connect from a hosted Claris ADK project](#connect-from-a-claris-adk-project). The 1.12.1 update leaves the ADK account name out of the Data API connection wizard. [1.12.0 release notes](https://github.com/SureForgeTech/sureforge-fm-data-api/releases/tag/v1.12.0) · [1.12.1 release notes](https://github.com/SureForgeTech/sureforge-fm-data-api/releases/tag/v1.12.1)
 
-Also new: the generated TypeScript client can now upload files to and download files from container fields, and the Record Viewer can save a container field's file to a folder you choose.
-
-Version 1.10.1 fixed two safety issues. When you point a saved connection at a different server, proxy, account or database, its old password is cleared first, so it can never be sent to the new place. An AI tool can now only preview a record deletion; to delete a record, use **FileMaker: Delete Record** yourself.
+The installed release includes [five web form starters](#build-a-web-form). The expanded starter catalog and portal release environments are [planned for 1.13](#planned-for-113).
 
 ## What you need
 
@@ -55,7 +45,13 @@ Use a FileMaker account set up only for this work, with only the access it needs
 
 You can also install from a terminal with `code --install-extension SureForgeTech.filemaker-data-api-tools`, or from the [Marketplace listing](https://marketplace.visualstudio.com/items?itemName=SureForgeTech.filemaker-data-api-tools). To install a specific version, download the `.vsix` file from the [GitHub releases](https://github.com/SureForgeTech/sureforge-fm-data-api/releases) and run **Extensions: Install from VSIX...**. A version installed this way does not update itself.
 
-For a guided tour, run **FileMaker: Open Getting Started Walkthrough**. The full manual opens with **FileMaker: Open User Guide**.
+## Start in VS Code
+
+After installing, open a folder in desktop VS Code and run **FileMaker: Start Here** from the Command Palette. This opens the FileMaker home with **Build a Web App**, **Connect and Test**, **Browse Data**, **Help**, and **Advanced Tools**.
+
+- To try a form before setting up a server, choose **Build a Web App** and use [sample fields](#build-a-web-form).
+- To work with your own data, choose **Connect and Test** and [add a connection profile](#connect-to-a-server). After connecting, use **Browse Data** to find records.
+- For guided setup inside VS Code, run **FileMaker: Open Getting Started Walkthrough**. For the full manual, run **FileMaker: Open User Guide**. For planning, testing and hosting a portal, run **FileMaker: Open the Web Portal Guide** or read the [official Web Portal Guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.12.1/extension/docs/WEB_PORTAL_PATH.md).
 
 ### Trusted workspaces
 
@@ -102,6 +98,14 @@ FileMaker Server's default certificate is labelled "Not for Production Use". For
 ### Sharing a profile with your team
 
 A project can include `.filemaker/profile-template.json` to fill in the wizard for everyone who opens it. The template must not contain passwords; each person enters their own. In an untrusted folder the template is ignored. In a trusted one, the wizard asks you to confirm before it sends your password to an address that came from the template.
+
+### Connect from a Claris ADK project
+
+Claris's Agentic Development Kit (ADK) helps you work on FileMaker apps with a coding agent. For a hosted file in an ADK project, open the folder containing `adk.json` in VS Code and trust the folder. Run **FileMaker: Connect to the FileMaker File in This ADK Project**, or use the **Connect from your Claris ADK project** step in the walkthrough. The extension can use the hosted file's server and database to fill in a new connection profile. Review those details and enter a separate, limited account with the `fmrest` privilege. If you choose an existing profile, check which account it uses first. Host a local file on FileMaker Server before connecting to it through the Data API.
+
+Claris ADK connects to a hosted file on port 5003 using a Full Access account. The extension and published portals connect through the Data API over HTTPS, normally on port 443, using their limited Data API accounts. For setup details, see the [official Web Portal Guide's ADK section](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.12.1/extension/docs/WEB_PORTAL_PATH.md#working-with-clariss-agentic-development-kit).
+
+To give a coding agent the portal setup steps, run **FileMaker: Add Web Portal Guidance for AI Agents**. After you confirm, it adds or updates the extension's own section in the project's `AGENTS.md` and preserves the rest of the file. The [compatibility notes](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.12.1/extension/docs/COMPATIBILITY.md#real-server-runs) describe what was tested with Claris's pre-release kit.
 
 ## Browse layouts and fields
 
@@ -164,23 +168,24 @@ You can turn a FileMaker layout into a web form that anyone can fill in from a b
    - add **Pages** to split a long form, and move fields between them;
    - use **Show this field only when** so a field appears only when another answer matches;
    - add a file field that saves into a container field, with a size limit and allowed file types;
+   - use **Related rows** to collect items such as phone numbers or email addresses and save them with the parent record. The FileMaker account needs permission to create records in the related tables. Preview saves for related rows need a direct Data API connection;
    - turn on a **Confirmation email** with your own subject and message;
    - name one **Post-submission script** to run on each new record;
    - turn on **Record pages** to show a list page and a detail page of records.
 5. Select **Save and preview sample** to try the form in your web browser, on your computer only, with made-up data. No records are created.
 6. When you are ready to test with real data, select **Save to FileMaker**. VS Code names the connection, database and layout; choose **Enable FileMaker saves** to open the private form. Each submission now creates a real record.
-7. Run **FileMaker: Build a Portal**, pick your form and choose **Prepare for publishing**. This writes a deployment guide (`DEPLOY.md`) and a list of the settings your web server needs (`.env.example`) next to the generated app.
-8. Follow `DEPLOY.md` on your web server: copy the generated app together with its saved forms (`DEPLOY.md` lists the folders), set the settings in your web server's environment rather than in a file, then build and start the app. It needs a server that runs Node.js behind HTTPS. Once it is running you can close VS Code; the form keeps working on its own.
+7. Run **FileMaker: Build a Portal**, pick your form and choose **Prepare for publishing**. Open the generated deployment guide at `.fmweb/deploy/DEPLOY.md`.
+8. Follow that guide to copy the complete generated app, including its saved forms, to a host running Node.js 20.9 or later behind HTTPS. Provide the required settings through the host’s environment, then build and start the app. The portal runs on the host after you close VS Code.
 
 </Steps>
 
-Run **FileMaker: Create FM Web App** again at any time to keep editing a saved form. **Export app** saves an editable copy of the app; it does not publish anything.
+You can also start from **FileMaker: Build a Portal**. Choose a starter, then **Create or resume the app**. In the form editor, choose **Advanced tools → Export app** to export the editable app. **Build a Portal** offers **Export app scaffold** for the saved app.
 
 ### What your visitors see
 
 - **The form.** It checks each answer before sending. A multi-page form moves on only when the current page is filled in correctly, and going back keeps every answer. Hidden fields are not sent.
 - **File uploads.** The server refuses files that are too large or of a type you did not allow. Only a stored container field can take a file. Files never appear on a public page; only staff can reach them.
-- **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. If a submission is resent, for example after a network hiccup, it does not create a second record while the app keeps running. After the app restarts, check FileMaker before resending a submission you are unsure about.
+- **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. Recent submission receipts can prevent a retry from creating a duplicate. Receipt history is limited and resets when the app restarts. If a submission may already have been saved, check FileMaker before resending it.
 - **Record pages,** if you turn them on. A list page with search and paging, and a detail page for one record. They show only the fields and records your form allows, and you choose whether they are open to anyone with the link or to signed-in staff only.
 
 ### What your staff see
@@ -188,6 +193,7 @@ Run **FileMaker: Create FM Web App** again at any time to keep editing a saved f
 The staff area is at `/staff/<form id>` on the published form, and in the private preview after you choose **Enable FileMaker saves**. Staff sign in and can:
 
 - list submissions, open one beside the list, and edit it;
+- view related rows submitted with the parent record;
 - move records between columns on a **status board**, grouped by a field you choose;
 - export the submissions as a CSV file (up to 10,000 rows).
 
@@ -204,9 +210,7 @@ If you named a **Post-submission script**, it runs in FileMaker on the record ju
 - In the private preview, files are not uploaded and confirmation emails are shown on screen instead of sent. The published form uploads files and sends email (you set up a mail service in the server settings).
 - The published form signs in to FileMaker with its own account, set on your web server. Passwords live only in the server's settings, never in files or in the visitor's browser. Use a FileMaker account that can only do what the form needs.
 
-<Aside type="caution" title="Status">
-Web forms are new in 1.11. Publishing has been checked by an automated test against a stand-in FileMaker server. It has not yet been tried by a person on a real web host or a real FileMaker server. Real hosting setups vary, so try your form end to end on your own server before you share it. FileMaker Cloud with Claris ID sign-in is not supported.
-</Aside>
+The [real-server test notes](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.12.1/extension/docs/COMPATIBILITY.md#real-server-runs) record checks of a generated portal running locally against FileMaker Server. Follow the [official Web Portal Guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.12.1/extension/docs/WEB_PORTAL_PATH.md) to test your form, staff access and any optional features on your own host before sharing it.
 
 ## Schema snapshots, types and code
 
@@ -293,6 +297,16 @@ Start with **Test Connection** in the wizard; it tells you which step failed. **
 | Error 306 on save | Someone changed the record after you opened it. Reload and make your change again. |
 
 The [troubleshooting guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/main/extension/docs/TROUBLESHOOTING.md) explains each error, its cause and the fix.
+
+## Planned for 1.13
+
+These features are upcoming. They become available through the extension’s [Marketplace listing](https://marketplace.visualstudio.com/items?itemName=SureForgeTech.filemaker-data-api-tools) when a new version that includes them is published.
+
+- **Ten portal starters.** The five current starters remain. Contact Form adds a general inquiry form, Support Ticket shows radio buttons and a conditional question, Membership Sign-up shows two steps and checkboxes, Suggestion Box shows public list and detail pages, and RSVP shows a number field and conditional questions. Each new starter will preview with sample data without a FileMaker server.
+- **Portal release environments.** Prepare a local release bundle for a named environment such as staging, promote the same bundle to another environment, or roll back to the previous bundle's forms and layouts. These actions prepare files for you to deploy to your web host. A generated portal will report its release version at `/api/health`. Released [Environment Sets](#schema-snapshots-types-and-code) compare FileMaker schemas.
+- **Review before switching a saved sample to FileMaker fields.** The review will show changes to inputs, choices, conditions and steps before you open the new draft. Record pages, confirmation emails, scripts and related rows will start turned off in that draft.
+
+See the public [Unreleased changelog](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/main/CHANGELOG.md#unreleased) for the source of these plans.
 
 ## Get help
 
