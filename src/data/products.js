@@ -58,7 +58,7 @@ export const products = [
       },
       {
         question: 'How is AI governed inside SureForge Policy?',
-        answer: 'AI-drafted narratives and questionnaire answers cite their source records. A person reviews each draft before it is used, and AI use is recorded in an audit log. AI can be locked to FedRAMP-authorized providers such as AWS Bedrock in GovCloud or to self-hosted models.',
+        answer: 'AI-drafted SSP narratives, continuous-monitoring narratives and questionnaire answers list their source records. Drafts are not applied until a person chooses to use them, and AI use is recorded in an audit log. AI can be locked to FedRAMP-authorized providers such as AWS Bedrock in GovCloud or to self-hosted models.',
       },
       {
         question: 'What compliance export formats does SureForge Policy support?',
