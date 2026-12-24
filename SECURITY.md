@@ -26,9 +26,8 @@ Please include:
 
 ## Response Expectations
 
-Maintainers acknowledge valid reports within 3 business days, provide an initial triage result
-within 10 business days, and keep you updated until the issue is fixed, accepted as risk, or
-declined with a rationale.
+We do not commit to a response time. Maintainers review valid reports and tell you whether the issue
+is fixed, accepted as risk, or declined with a rationale.
 
 ## Safe Harbor
 

@@ -1,96 +1,103 @@
 ---
 title: SureForge Agent
-description: Overview of SureForge Agent, a local command-line tool that gives a coding agent one bounded task, checks and independently reviews the result, and hands it back to a human.
+description: Guide to SureForge Agent, a command-line tool for Apple silicon Macs that turns a plain-language request into a checked and independently reviewed pull request.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-SureForge Agent is a local command-line tool for controlled AI-assisted software development. It gives a coding agent one bounded task, runs your repository's own checks, asks a separate reviewer for a verdict, and hands the verified result back to you. It never merges code: your repository host's branch protection and required checks still decide what reaches your main branch.
+SureForge Agent is a command-line tool for controlled AI-assisted software development. Say what you want changed. It asks the Claude Code or Codex you already have to write the change in a separate copy of your project. Then it runs your check, has a second AI session review the change, and opens a pull request. It never merges code: you decide what gets merged.
 
-It is built for developers and small teams who want to use AI coding agents but need every change to be scoped, checked and reviewed before a person accepts it.
+It is built for developers and small teams who want to use AI coding agents but need every change to be planned, checked and reviewed before a person accepts it.
 
-**Status:** Developer preview. **Platforms:** macOS and Linux.
+**Status:** Public preview. Commands and file formats can change between versions. **Platform:** Apple silicon Macs with macOS 13.5 or later.
 
-## Key ideas
+<Aside type="caution" title="Unsigned, and no sandbox">
+The preview package is unsigned. Homebrew checks that the download is the file the tap names, but that does not prove who built it. There is no sandbox: the AI tools and your check run as you, with your access to files and the network. Use tools you trust.
+</Aside>
 
-- **Work contract.** A short file that describes one task: what it is for, which files the agent may change, which command checks the work, and which tools do the coding and the reviewing. You review the contract before anything runs.
-- **Coder.** The command-line coding agent you choose. SureForge Agent does not include an AI model; it runs the tool you configure.
-- **Check.** Your repository's own validation command, such as its test suite. A check that obviously proves nothing is refused before the run starts.
-- **Reviewer.** A separate tool that reads the exact change and returns a verdict. The reviewer must be configured separately from the coder.
-- **Handoff.** When the checks pass and the reviewer approves, the run stops and waits for you. Accepting the change is always your decision.
-- **Run report.** A record kept on your machine of what ran, what changed and what the reviewer said, so you can inspect or recover any run later.
+## What you need
 
-## How a task flows
+- A Mac with Apple silicon and macOS 13.5 or later. There is no public Linux package, and Windows is not supported.
+- Git.
+- [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli), signed in. With both, one writes and the other reviews.
+- For pull requests, a project on GitHub and the [GitHub CLI](https://cli.github.com), signed in.
+
+The package includes its own copy of Node.js. SureForge Agent does not include an AI model or AI credits. Each change uses your own AI plan for at least one planning, one writing and one review session.
+
+## Install
+
+```sh
+brew tap sureforgetech/tap
+brew trust --tap sureforgetech/tap
+brew install sureforgetech/tap/sureforge-agent
+```
+
+To upgrade later, run `brew update && brew upgrade sureforge-agent`.
+
+The [setup guide](https://github.com/SureForgeTech/homebrew-tap/blob/main/docs/sureforge-agent.md) has a practice project, all the options and the details of what is recorded.
+
+## Make a change
+
+In your project's folder, run:
+
+```sh
+sureforge start "WHAT YOU WANT"
+```
 
 <Steps>
 
-1. **Describe the task.** SureForge Agent can propose a work contract by reading your repository and suggesting a check command. Proposing a contract changes nothing. You can also start from a GitHub issue. Review the proposal and fill in anything it could not work out.
+1. **Read the plan.** Your AI tool reads the project and writes a plan: the files that may change, the check that must pass, who writes and who reviews. This starts as soon as you run the command. Nothing has changed yet.
 
-2. **Preview it.** A dry run checks the contract and your workspace and shows what would happen, without starting the coder or any other command.
+2. **Say yes.** SureForge Agent opens a GitHub issue with your request and the plan. Everyone who can read the project's issues can read it, so put no passwords in your request.
 
-3. **Run it.** Only after you approve does the coder make its change, in a separate Git worktree on a working branch. SureForge Agent then confirms that the agent stayed inside the files it was allowed to touch, runs your check, and sends the exact change to the reviewer.
+3. **Wait for the result.** The AI writes the change, your check runs, and a second session reviews it. If the change is not accepted, SureForge Agent tries to correct it at most twice, then stops.
 
-4. **Read the result.** An approved change waits for you. Anything else stops the run, and your work is kept. Progress and the final result appear in your terminal, and the run report keeps the details.
-
-5. **Correct if needed.** If the reviewer rejects the change, you can start a correction attempt from that report. Each attempt is checked and reviewed again from scratch, and there is a fixed limit on attempts per task. Nothing retries on its own.
-
-6. **Deliver.** You can commit and open a pull request yourself, or let SureForge Agent deliver exactly the reviewed change: a local commit, a normal (non-force) push of your working branch, and one pull request. Delivery also has a preview step, and it stops if the branch on the server has moved unexpectedly. It never merges.
+4. **Read the pull request.** Merge it when you are happy with it.
 
 </Steps>
+
+To see what happened at any time, run `sureforge trace`.
+
+Useful options:
+
+| Option | Effect |
+| --- | --- |
+| `--check "npm test"` | Uses this check instead of the one it finds. |
+| `--ticket ABC-12` | Uses your own ticket instead of a new GitHub issue. |
+| `--no-pr` | Keeps the change in a separate folder on your Mac. |
+| `--coder`, `--reviewer` | Chooses `claude` or `codex` for each role. |
 
 ## What it does and does not do
 
 SureForge Agent does:
 
-- Work on one bounded task at a time, with an explicit list of files the agent may change.
-- Stop when the agent edits files outside that list, or touches the instruction files that steer AI coding tools.
-- Treat a missing, skipped or unreadable result as a failure, never as a pass.
-- Keep your work when a run stops, is rejected or is interrupted.
-- Apply fixed limits to run time, output size and correction attempts, so a run always ends.
-- Run entirely on your machine. It needs no hosted SureForgeTech service and works with the coding and review tools you choose.
+- Show you a plan and wait for your yes before it changes or publishes anything.
+- Work in a separate copy of your project.
+- Stop when it notices a change to files in the work folder that the plan does not cover. It does not notice changes elsewhere on your Mac, or in ignored folders such as `node_modules`.
+- Keep a record of each run on your Mac. The records hold everything the AI tools and your check print, and secrets are not hidden.
 
 SureForge Agent does not:
 
 - Merge code. A person, and your repository host's own rules, decide what is merged.
-- Include an AI model, AI credits or a hosted dashboard.
-- Run a coding loop unattended or retry by itself.
-- Pick or route between AI models for you.
-
-<Aside type="caution" title="Commands run as you">
-SureForge Agent is not a sandbox. The coder, check and reviewer run with your own user permissions, and its limits are cooperative rather than isolation. Use tools you trust, and work in a separate worktree on a branch that is not protected.
-</Aside>
-
-## What you need
-
-- A Mac or a Linux computer.
-- Git, and a supported long-term-support release of Node.js (version 22 or 24) with npm.
-- A command-line coding agent and a review tool, installed and signed in separately. You can use different providers, or a model running on your own machine.
-- A Git repository with a validation command that matches what your project requires before merging.
-- A GitHub repository, only if you want SureForge Agent to open pull requests for you. Every other step works without GitHub.
-
-Windows is not supported in the developer preview.
+- Keep trying without a limit. It makes at most two corrections.
+- Keep your request on your Mac only. Your AI tool sends the request and what it reads to that tool's provider.
 
 ## Commands
 
-You use SureForge Agent through one command, `sureforge`. The main subcommands are:
+You use SureForge Agent through one command, `sureforge`:
 
 | Command | What it does |
 | --- | --- |
-| `sureforge contract` | Proposes a work contract for your repository. Read-only. |
-| `sureforge doctor` | Checks your setup, a contract or your stored run reports. Read-only. |
-| `sureforge run` | Previews or runs one supervised task: coding, checks, then review. |
-| `sureforge deliver` | Commits, pushes and opens one pull request for an approved result. Never merges. |
-| `sureforge metrics` | Summarizes past runs in a repository. |
-| `sureforge help` | Shows usage and the installed version. |
+| `sureforge start` | Plans a change, and after your yes writes, checks and reviews it, then opens a pull request. |
+| `sureforge trace` | Shows what happened. |
+| `sureforge doctor` | Checks your setup. |
+| `sureforge contract` | Writes a work contract, for more control over one task. |
+| `sureforge run` | Previews or runs a contract. It stops after the review, and you commit and merge. |
+| `sureforge reports` | Explains, exports and archives run records. |
+| `sureforge help` | Shows usage. |
 
-Before a run or a delivery makes any change, you can preview it, and it waits for your explicit go-ahead.
+With your own contract, you choose the scripts that write and review the change, for example to use another AI tool. The [setup guide](https://github.com/SureForgeTech/homebrew-tap/blob/main/docs/sureforge-agent.md#more-control-your-own-contract-and-scripts) explains how.
 
-## Developer preview
+## Get help
 
-The developer preview covers the full single-task flow above, from contract to pull request, on macOS and Linux. It is shared privately: there is no public download or package yet.
-
-Future releases may add public packages, support for more platforms and code hosts, and optional automation for working through a stream of tasks. These are not commitments, and SureForge Agent will keep handing the final decision to a person.
-
-## Get access
-
-To ask about the developer preview, or to share feedback, [contact SureForgeTech](/support/).
+Open an issue in the [Homebrew tap](https://github.com/SureForgeTech/homebrew-tap/issues), or [contact SureForgeTech](/support/).
