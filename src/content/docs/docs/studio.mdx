@@ -36,6 +36,8 @@ It runs on your own machine for one person by default. Cloud services are option
 - approve it **for the task**, so later turns of the same task are approved too;
 - **deny** it, which undoes exactly the edit you reviewed and nothing else.
 
+You can also approve only some of the changed files; the rest are undone.
+
 **Validation.** You can name your own check command, such as your test suite. Studio runs it once after an approved edit and records the result. A failure is recorded so you can resume from it; Studio does not retry on its own.
 
 **Stop and resume.** You can stop a running session. When you resume, Studio continues the agent's own session where that agent supports it; otherwise it starts a fresh turn and explains the task to the agent again.
@@ -50,7 +52,7 @@ A typical task looks like this:
 
 1. Pick a repository and an agent, and describe the task.
 2. Watch the session's activity as the agent works in its own workspace.
-3. Review the diff when the agent finishes, then approve or deny.
+3. Review the diff when the agent finishes, then approve, approve selected files, or deny.
 4. Let your check command run, and read the result in the session.
 5. Stop and resume as needed, or export the work record to keep or share it.
 
@@ -60,14 +62,14 @@ Studio also has a chat view with three access levels:
 - **Ask for approval** drafts changes as a diff for you to review and apply.
 - **Full access** lets the agent edit the conversation's workspace directly, where direct editing is turned on. You can still keep or discard the result.
 
-For a project hosted on GitHub, a Ship section lets you commit the conversation's changes, open a pull request, push updates, re-run failed checks and merge. Merging needs passing checks and a clean review of the latest commit. For other projects you can keep the changes as a local commit or discard them.
+In chat, a Ship section for projects hosted on GitHub lets you commit the conversation's changes, open a pull request, push updates, re-run failed checks and merge. Merging needs passing checks and a clean review of the latest commit. For other projects you can keep the changes as a local commit or discard them.
 
 ## What works today
 
 - Sessions with two coding agents, Codex and Claude Code, through a local web interface. The command line runs Codex sessions only.
 - A separate workspace for each session, with several sessions able to run on one repository at once.
-- Editing is switched off until you turn it on. While it is off, a session that would edit files is refused. In the web interface you can still ask questions or get a plan.
-- Approve once, approve for the task, or deny.
+- Editing is switched off until you turn it on. While it is off, agents cannot edit directly. You can still ask questions, get a plan, or apply a change drafted in chat.
+- Approve once, approve for the task, deny, or approve selected files.
 - Your own check command, run once after an approved edit.
 - Stop, and resume that continues the agent's own session where the agent supports it.
 - Exporting a work record. Importing a record checks it and shows what it describes, but does not start a new session yet.
