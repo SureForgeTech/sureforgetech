@@ -4,15 +4,15 @@ import { products } from '../data/portfolio.js';
 const homeFaqs = [
   {
     question: 'What does SureForge Policy do?',
-    answer: 'SureForge Policy (Policy Forge) collects evidence from existing security tools, maps it to compliance requirements, drafts cited updates for a named person to approve, and exports to OSCAL, DoD eMASS, and CSV.',
+    answer: 'SureForge Policy (Policy Forge) collects evidence from existing security tools, maps it to compliance requirements, uses AI to draft text for a person to review, and exports OSCAL, CSV, and eMASS-format files for import.',
   },
   {
-    question: 'Can SureForge Policy run in AWS GovCloud or air-gapped networks?',
-    answer: 'Yes. SureForge Policy runs in your own environment, including AWS GovCloud and air-gapped networks, and AI can be locked to FedRAMP-authorized providers such as AWS Bedrock in GovCloud or to self-hosted models.',
+    question: 'Can SureForge Policy run in AWS GovCloud or disconnected networks?',
+    answer: 'SureForge Policy runs in your own environment, including AWS GovCloud. It is designed to run in disconnected networks with self-hosted models. AI can be locked to FedRAMP-authorized providers such as AWS Bedrock in GovCloud or to self-hosted models.',
   },
   {
     question: 'How does SureForgeTech govern AI across its products?',
-    answer: 'SureForge AI workflows use explicit deployment boundaries, bounded task scope, named human approval, and inspectable audit records—including cited compliance drafts in SureForge Policy and bounded work contracts with independent review in SureForge Agent.',
+    answer: 'SureForge AI workflows use explicit deployment boundaries, bounded task scope, human review, and inspectable audit records—including compliance drafts that a person reviews in SureForge Policy and bounded work contracts with independent review in SureForge Agent.',
   },
 ];
 ---
@@ -23,9 +23,9 @@ const homeFaqs = [
         <div class="hero-copy">
           <p class="eyebrow"><span class="small-rule"></span> SUREFORGETECH · SUREFORGE POLICY</p>
           <h1 id="hero-heading">Governed AI for <em>regulated teams.</em></h1>
-          <p class="hero-lead">SureForgeTech builds governed AI for regulated teams. Our flagship, SureForge Policy (Policy Forge), pulls evidence from existing security tools, maps it to each compliance requirement, and drafts cited updates a named person approves. Built for federal audits, runs air-gapped.</p>
+          <p class="hero-lead">SureForgeTech builds governed AI for regulated teams. Our flagship, SureForge Policy (Policy Forge), pulls evidence from existing security tools, maps it to each compliance requirement, and uses AI to draft text that a person reviews. Built for federal audits and designed to run in disconnected networks.</p>
           <div class="hero-actions"><a class="button button-primary" href="mailto:alan@sureforgetech.com?subject=SureForge%20Policy%20demo">Request a demo</a><a class="quiet-link" href="/products/policyforge/">Learn about SureForge Policy <span aria-hidden="true">→</span></a></div>
-          <p class="hero-footnote">Evidence linked to controls. Every AI step reviewed and logged.</p>
+          <p class="hero-footnote">Evidence linked to controls. AI drafts reviewed by a person. AI use logged.</p>
         </div>
         <section class="hero-tools" aria-labelledby="hero-tools-heading">
           <h2 class="tools-heading" id="hero-tools-heading">How SureForge Policy works</h2>
@@ -39,7 +39,7 @@ const homeFaqs = [
             <div class="purpose-copy"><h3>Map.</h3><p>Link each piece of evidence to the compliance requirement it supports.</p></div>
           </div>
           <div class="tool-purpose">
-            <div class="purpose-copy"><h3>Approve.</h3><p>AI drafts cited updates. A named person approves each one, and every step is logged.</p></div>
+            <div class="purpose-copy"><h3>Approve.</h3><p>AI drafts text. Drafts are not applied until a person chooses to use them, and AI use is logged.</p></div>
           </div>
           <a class="tools-catalog-link" href="#products">See all products <span aria-hidden="true">→</span></a>
         </section>
@@ -57,9 +57,9 @@ const homeFaqs = [
               <h3 id="policyforge-heading">SureForge Policy <span class="former-name">(Policy Forge)</span></h3><p class="product-kind">Governed AI for security compliance</p>
               <ul class="product-benefits">
                 <li>Links evidence from your existing security tools to each control.</li>
-                <li>Governed AI: drafts cite their sources, a named person approves each update, and every step goes into an audit log.</li>
-                <li>Exports to OSCAL, DoD eMASS and CSV.</li>
-                <li>Runs in your own environment, including AWS GovCloud and air-gapped networks.</li>
+                <li>Governed AI: drafted SSP narratives, continuous-monitoring narratives and questionnaire answers list their source records, drafts are not applied until a person chooses to use them, and AI use goes into an audit log.</li>
+                <li>Exports OSCAL, CSV and eMASS-format files for import.</li>
+                <li>Runs in your own environment, including AWS GovCloud. Designed to run in disconnected networks.</li>
                 <li>AI can be locked to FedRAMP-authorized providers, such as AWS Bedrock in GovCloud, or to self-hosted models.</li>
               </ul>
             </div>
@@ -96,7 +96,7 @@ const homeFaqs = [
 
     <section class="approach shell" id="impact" aria-labelledby="impact-heading">
       <div class="approach-title"><p class="eyebrow">WHO IT HELPS</p><h2 id="impact-heading">Less evidence chasing. <em>Audit-ready records.</em></h2></div>
-      <div class="approach-copy"><p class="large-copy">Compliance and security teams spend less time collecting evidence by hand.</p><p>They get audit-ready records, with every AI step reviewed by a person and logged.</p></div>
+      <div class="approach-copy"><p class="large-copy">Compliance and security teams spend less time collecting evidence by hand.</p><p>They get audit-ready records, with AI drafts reviewed by a person and AI use logged.</p></div>
     </section>
 
     <section class="proof-points" id="why-us" aria-labelledby="why-us-heading">
@@ -124,7 +124,7 @@ const homeFaqs = [
           <article class="proof-card">
             <p class="proof-tag">GOVERNANCE</p>
             <h3>Built for real security boundaries</h3>
-            <p>Local-first execution, cited AI drafts, named human approval, and exportable audit records—shaped by how security officers and assessors actually review systems.</p>
+            <p>Local-first execution, human review of AI drafts, and exportable audit records—shaped by how security officers and assessors actually review systems.</p>
           </article>
         </div>
         <p class="proof-footnote">These proof points reflect the founder's public federal and regulated-industry background. They are not agency endorsements or formal compliance certifications.</p>
