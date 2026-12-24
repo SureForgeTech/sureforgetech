@@ -9,7 +9,7 @@ SureForge Agent is a command-line tool for controlled AI-assisted software devel
 
 It is built for developers and small teams who want to use AI coding agents but need every change to be planned, checked and reviewed before a person accepts it.
 
-**Status:** Public preview. Commands and file formats can change between versions. **Platform:** Apple silicon Macs with macOS 13.5 or later.
+**Status:** Public preview, version 0.1.0-preview.4. Commands and file formats can change between versions. **Platform:** Apple silicon Macs with macOS 13.5 or later.
 
 <Aside type="caution" title="Unsigned, and no sandbox">
 The preview package is unsigned. Homebrew checks that the download is the file the tap names, but that does not prove who built it. There is no sandbox: the AI tools and your check run as you, with your access to files and the network. Use tools you trust.
@@ -20,7 +20,7 @@ The preview package is unsigned. Homebrew checks that the download is the file t
 - A Mac with Apple silicon and macOS 13.5 or later. There is no public Linux package, and Windows is not supported.
 - Git.
 - [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli), signed in. With both, one writes and the other reviews.
-- For pull requests, a project on GitHub and the [GitHub CLI](https://cli.github.com), signed in.
+- For pull requests, a project on GitHub and the [GitHub CLI](https://cli.github.com), signed in. Without them, the change stays in a separate folder on your Mac.
 
 The package includes its own copy of Node.js. SureForge Agent does not include an AI model or AI credits. Each change uses your own AI plan for at least one planning, one writing and one review session.
 
@@ -78,6 +78,7 @@ SureForge Agent does:
 
 SureForge Agent does not:
 
+- Write changes with a Claude Code whose settings are managed by an organization. Use Codex for writing instead.
 - Merge code. A person, and your repository host's own rules, decide what is merged.
 - Keep trying without a limit. It makes at most two corrections.
 - Keep your request on your Mac only. Your AI tool sends the request and what it reads to that tool's provider.
