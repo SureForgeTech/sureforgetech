@@ -7,7 +7,7 @@ Recorded 2026-10-17. This is public repository documentation: keep credentials, 
 - Corporate site: <https://sureforgetech.com>.
 - Hosting: the existing Cloudflare Pages Direct Upload project `sureforgetech`, also reachable at <https://sureforgetech.pages.dev>.
 - Source: this repository, with production changes merged into `main`.
-- Automatic publishing: `.github/workflows/validate.yml` builds and validates, uploads only the generated `dist/` artifact, then deploys it. Pull requests and other branches validate without publishing.
+- Publishing: `.github/workflows/validate.yml` builds and validates, uploads only the generated `dist/` artifact, then deploys it after a required reviewer approves. Pull requests and other branches validate without publishing.
 - The GitHub `production` environment allows only `main`. Its encrypted secrets hold the account ID and a dedicated account-scoped Pages Edit token. Existing credentials for unrelated sites may have source-IP restrictions; do not copy those assumptions or credentials into this workflow.
 - Deployment verification compares the source commit in `deployment.json` at both the immutable deployment URL and the corporate domain. Use that evidence to distinguish a successful upload from a working production release.
 - See [deployment and rollback instructions](deployment.md) before changing the publishing path.
@@ -46,7 +46,7 @@ Committee selections of 2026-10-17 (recorded in the internal learnings archive):
 - Policy and Flow copy carries only README-documented facts under their maturity labels, with no certification, FedRAMP, CMMC or HIPAA-compliance claims;
 - the website's own claim that SureForge Agent does not merge code autonomously stays: it is true of the product.
 
-Preserve maturity and licensing information. In particular, Agent is a developer preview, Studio is in early development, and Flow is in development. Planned capabilities must remain identified as planned. Do not imply legal incorporation, registered trademarks, certification, third-party affiliation, or availability beyond the documented state.
+Preserve maturity and licensing information. In particular, Agent is a public preview, Studio is in early development, and Flow is in development. Planned capabilities must remain identified as planned. Do not imply legal incorporation, registered trademarks, certification, third-party affiliation, or availability beyond the documented state.
 
 ## Implementation and verification learnings
 
@@ -54,7 +54,7 @@ Preserve maturity and licensing information. In particular, Agent is a developer
 - Hero icons and catalog buttons share the product-details behavior. Event delegation must cover both, rather than only the product grid.
 - Preserve existing product, support, and Starlight documentation routes when revising the homepage.
 - Starlight requests `/favicon.svg`; retain the root favicon as well as the branded favicon assets.
-- `pnpm build` compiles the site and currently generates 26 HTML pages. `actionlint .github/workflows/validate.yml` validates workflow syntax and embedded shell. Use `git diff --check` before pushing.
+- `pnpm build` compiles the site. `actionlint .github/workflows/validate.yml` validates workflow syntax and embedded shell. Use `git diff --check` before pushing.
 - A successful CLI API call does not prove Git push uses the same identity. If a push is rejected while `gh` has the correct access, use a command-scoped credential helper rather than changing global credentials or putting tokens in URLs:
 
   ```sh

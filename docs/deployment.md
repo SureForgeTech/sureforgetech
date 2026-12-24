@@ -9,12 +9,13 @@ Use Node.js 22 or newer and pnpm 10.12.1:
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
+pnpm check:discovery
 node --check src/data/portfolio.js
 node --check src/scripts/portfolio.js
 git diff --check
 ```
 
-The build produces the homepage, nine product pages, fourteen documentation pages, support page, and 404 page. Check the homepage filters, product dialogs, navigation, favicon, documentation, and mobile layout before publishing. Product cards are rendered into the HTML and remain readable without JavaScript.
+The build produces the homepage, product pages, documentation pages, open-source page, support page, and 404 page. Check the homepage filters, product dialogs, navigation, favicon, documentation, and mobile layout before publishing. Product cards are rendered into the HTML and remain readable without JavaScript.
 
 The build hashes inline Astro and Starlight scripts, `<style>` text, and nonempty `style` attribute values from the parsed final HTML. Both policies allow same-origin stylesheets and the exact `<style>` hashes through `style-src`.
 
@@ -30,9 +31,9 @@ GitHub’s production artifact upload skips dot-directories. Cloudflare Pages se
 2. Filter Network for `/cdn-cgi/challenge-platform/` and confirm the script initiated by the challenge frame loads successfully. Check the Console for CSP errors involving the bootstrap, frame, or challenge script.
 3. Request a missing path and confirm HTTP 404 with the HTML CSP and framing headers. Check that `/.well-known/security.txt` returns HTTP 200 with `Content-Type: text/plain; charset=utf-8`, and that `/deployment.json` reports the deployed commit. Run a documentation search to verify Pagefind under the enforced policy.
 
-## Automatic publishing
+## Publishing from `main`
 
-Pushes to `main` run the **Validate and deploy site** GitHub Actions workflow. The build job installs the locked dependencies, builds the static site, records the source commit in `deployment.json`, and saves `dist/` as a short-lived artifact. Only after the build passes does the production job upload that artifact to the existing Cloudflare Pages project. Verification checks the published artifact and Cloudflare Pages metadata.
+Pushes to `main` run the **Validate and deploy site** GitHub Actions workflow. The build job installs the locked dependencies, builds the static site, records the source commit in `deployment.json`, and saves `dist/` as a short-lived artifact. After the build passes, the production job waits for a required reviewer to approve it in GitHub. Once approved, it uploads that artifact to the existing Cloudflare Pages project. Verification checks the published artifact and Cloudflare Pages metadata.
 
 - The runner validates the exact immutable HTTPS deployment URL from Wrangler, authenticates the `/deployment.json` request with a Cloudflare Access service token, and checks that the manifest reports the expected GitHub commit. The request does not follow redirects.
 - The authenticated Cloudflare Pages API confirms that the project's canonical production deployment matches the commit and URL from the workflow, that its deploy stage succeeded, and that `sureforgetech.com` is active in the project.
@@ -41,7 +42,7 @@ After a release, independently smoke-test `https://sureforgetech.com/` in a brow
 
 Pull requests and other branches run validation without publishing. Production deploys are serialized to avoid overlapping uploads. The workflow can also be run manually from GitHub Actions on `main`.
 
-The GitHub `production` environment permits deployment only from `main` and holds these secrets:
+The GitHub `production` environment permits deployment only from `main`, requires a reviewer's approval, and holds these secrets:
 
 - `CLOUDFLARE_API_TOKEN`: the dedicated Pages deployment credential.
 - `CLOUDFLARE_ACCOUNT_ID`: the account containing the Pages project.

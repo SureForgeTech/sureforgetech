@@ -14,15 +14,18 @@ SureForgeTech builds practical software for the people who make, ship, secure, a
 
 | Product | What it does | Current status |
 | --- | --- | --- |
-| [SureForge Agent](https://sureforgetech.com/products/sureforge/) | AI coding-agent CLI for bounded development tasks, validation, and independent review. A human reviews results; it never merges code autonomously. | Developer preview · macOS and Linux |
+| [SureForge Agent](https://sureforgetech.com/products/sureforge/) | AI coding-agent CLI. Your own Claude Code or Codex writes a change, your check runs, and a second session reviews it before a pull request opens. It never merges code. | Public preview · macOS 13.5+ (Apple silicon) · Unsigned, no sandbox |
 | [SureForge Studio](https://sureforgetech.com/products/studio/) | Multi-repository agent workstation for coordinating coding-agent sessions, execution, audit trails, stop/resume, and exportable work records. | Early development |
 | [SureForge Gateway](https://sureforgetech.com/products/gateway/) | Local AI for government contractors with token tracking and limits by user and contract. | Forthcoming pilot · Targeting early 2027, subject to change |
 | [SureForge Policy](https://sureforgetech.com/products/policyforge/) | Security and compliance automation for cloud environments that aggregates existing security-tool evidence and prepares control findings and assessment artifacts. | Proprietary |
 | [SureForge Trellis](https://sureforgetech.com/products/trellisforge/) | Jira Cloud app for editable work hierarchies, planning, saved views, and reporting, working through each person's own Jira permissions. | Product information in development |
-| [SureForge Capture (BugNarrator)](https://sureforgetech.com/products/bugnarrator/) | Local-first macOS narrated-testing app with searchable transcripts, screenshot timelines, and bug extraction. | Apache-2.0 · Free · macOS 14+ |
-| [SureForge Terminal](https://sureforgetech.com/products/terminal-workspace/) | Native macOS SSH client with SFTP, key and host trust management, snippets, and port forwarding. | Product information in development |
+| [SureForge Capture (BugNarrator)](https://sureforgetech.com/products/bugnarrator/) | Local-first macOS narrated-testing app with searchable transcripts, screenshot timelines, and bug extraction. | Apache-2.0 · Free · macOS 14+ (Apple silicon) |
+| [SureForge Terminal](https://sureforgetech.com/products/terminal-workspace/) | Native macOS SSH client with SFTP, key and host trust management, snippets, and port forwarding. | Apache-2.0 · Free · macOS 13+ (Apple silicon) |
 | [SureForge FM Data API](https://sureforgetech.com/products/sureforge-fm-data-api/) | Apache-2.0-licensed VS Code extension for FileMaker Data API operations, schema, batch work, Layout Mode, and generated-app starters. | Apache-2.0 · Free and open source |
 | [SureForge FM Snippets](https://sureforgetech.com/products/sureforge-fm-alfred/) | Apache-2.0-licensed Alfred snippets for FileMaker development on macOS. Requires Alfred Powerpack. | Apache-2.0 · Free |
+| [SureForge CFR](https://github.com/SureForgeTech/sureforge-cfr) | Local search of the U.S. Code of Federal Regulations over MCP, CLI, and HTTP. | Apache-2.0 · Free · Node.js or Docker |
+| [SureForge Zendesk](https://github.com/SureForgeTech/sureforge-zendesk) | OAuth-only MCP connector for Zendesk Support. Unofficial. | Apache-2.0 · Free · Node.js |
+| [SureForge 1min](https://github.com/SureForgeTech/sureforge-1min) | OpenAI-compatible gateway for 1min.ai. Unofficial. | Apache-2.0 · Free · Python or Docker |
 | [SureForge Flow](https://sureforgetech.com/products/flowforge/) | Multi-tenant application platform with control/runtime planes, tenant metadata, deployment management, and SSO support. | In development |
 
 Product names may evolve. References to third-party products identify compatibility only and do not imply affiliation. Product capabilities and availability are described according to their current maturity.
@@ -48,7 +51,7 @@ Build the static site with:
 pnpm build
 ```
 
-The generated site is in `dist/`. Pushes to `main` automatically build, validate, and publish to the Cloudflare Pages project `sureforgetech` at `https://sureforgetech.com`. Pull requests run validation only. See [deployment instructions](docs/deployment.md) for publishing and rollback. Only the generated `dist/` files are uploaded; design explorations and source files are not part of the deployed artifact.
+The generated site is in `dist/`. Pushes to `main` build and validate the site. Publishing to the Cloudflare Pages project `sureforgetech` at `https://sureforgetech.com` then waits for a maintainer's approval. Pull requests run validation only. See [deployment instructions](docs/deployment.md) for publishing and rollback. Only the generated `dist/` files are uploaded; design explorations and source files are not part of the deployed artifact.
 
 ## Contributing
 

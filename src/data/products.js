@@ -3,18 +3,22 @@ export const products = [
     name: 'SureForge Agent',
     slug: 'sureforge',
     category: 'Agent development',
-    status: 'Developer preview',
-    description: 'A local command-line tool for controlled AI-assisted software development. It assigns bounded tasks to coding agents, runs validation, requests independent review, and returns verified results to a human. It does not merge code autonomously and requires no hosted service.',
-    platforms: 'macOS · Linux',
+    status: 'Public preview',
+    description: 'A command-line tool for Apple silicon Macs. Say what you want changed. The Claude Code or Codex you already have writes it, your check runs, and a second AI session reviews it before a pull request opens. You decide what gets merged.',
+    platforms: 'macOS 13.5+ (Apple silicon)',
     link: 'https://sureforgetech.com/products/sureforge/',
     faqs: [
       {
         question: 'Does SureForge Agent merge code automatically?',
-        answer: 'No. SureForge Agent runs a bounded task, executes deterministic checks, requests an independent review, and returns verified results to a human. Your repository host and branch protection control merges.',
+        answer: 'No. SureForge Agent plans the change, runs your check, asks a second AI session for a review and opens a pull request. A person decides what gets merged.',
       },
       {
         question: 'Does SureForge Agent require a hosted service?',
-        answer: 'No. The developer preview runs locally on macOS and Linux with no hosted service required.',
+        answer: 'There is no SureForgeTech service to sign up for. SureForge Agent runs on your Mac and uses your own Claude Code or Codex, which send your request and what they read to their providers.',
+      },
+      {
+        question: 'How do I install SureForge Agent?',
+        answer: 'Install the public preview with Homebrew from the SureForgeTech tap. It needs an Apple silicon Mac with macOS 13.5 or later. The package is unsigned and there is no sandbox: the AI tools run as you. There is no public Linux package.',
       },
     ],
   },
@@ -43,14 +47,14 @@ export const products = [
     category: 'Compliance automation',
     status: 'Proprietary',
     description: 'A security and compliance automation platform for cloud and AWS GovCloud that aggregates evidence from existing security tools, evaluates controls, and prepares findings, system security plans, OSCAL 1.1.3 exports, and RMF assessment packages. It can import SureForge Agent run reports and delivery journals as evidence, recorded as operator diagnostics rather than signed attestations.',
-    platforms: 'Web · CLI · Docker · Kubernetes · AWS ECS Fargate',
+    platforms: 'Web · CLI · Docker · AWS ECS Fargate · Azure Container Apps · Google Cloud Run',
     link: 'https://sureforgetech.com/products/policyforge/',
     sourceRepo: 'https://github.com/SureForgeTech/sureforge-policy-public',
     sourceLabel: 'Public architecture & demo repo',
     faqs: [
       {
         question: 'Where can SureForge Policy run?',
-        answer: 'SureForge Policy runs in your own environment, including cloud, AWS GovCloud, and air-gapped networks, via Web, CLI, Docker, Kubernetes, or AWS ECS Fargate.',
+        answer: 'SureForge Policy runs in your own environment, including cloud, AWS GovCloud, and air-gapped networks. It runs on Docker, AWS ECS Fargate, Azure Container Apps, and Google Cloud Run.',
       },
       {
         question: 'How is AI governed inside SureForge Policy?',
@@ -115,7 +119,7 @@ export const products = [
     category: 'Testing and feedback',
     status: 'Apache-2.0 · Free',
     description: 'A local-first macOS menu bar app for narrated software testing. It creates searchable transcripts with screenshot timeline markers, helps extract multiple bugs from a recording session, supports optional local transcription and bring-your-own AI providers, and exports results.',
-    platforms: 'macOS 14+',
+    platforms: 'macOS 14+ (Apple silicon)',
     link: 'https://sureforgetech.com/products/bugnarrator/',
     sourceRepo: 'https://github.com/SureForgeTech/sureforge-capture',
     sourceLabel: 'Source on GitHub',
@@ -126,7 +130,7 @@ export const products = [
       },
       {
         question: 'Can SureForge Capture run transcription locally?',
-        answer: 'Yes. It is local-first on macOS 14+ and supports optional local transcription as well as bring-your-own AI providers.',
+        answer: 'Yes. It is local-first, runs on Apple silicon Macs with macOS 14 or later, and supports optional local transcription as well as bring-your-own AI providers.',
       },
     ],
   },
@@ -135,8 +139,8 @@ export const products = [
     slug: 'terminal-workspace',
     category: 'Developer productivity',
     status: 'Apache-2.0 · Free',
-    description: 'A native macOS SSH client with host management, SFTP transfers, SSH keys, known-host trust checks, command snippets, and port forwarding. It is signed and notarized, includes a demo mode, and keeps your data in a local-first vault on your Mac.',
-    platforms: 'macOS 13+',
+    description: 'A native macOS SSH client with host management, SFTP transfers, SSH keys, known-host trust checks, command snippets, and port forwarding. It is signed and notarized and keeps your data in a local-first vault on your Mac.',
+    platforms: 'macOS 13+ (Apple silicon)',
     link: 'https://sureforgetech.com/products/terminal-workspace/',
     sourceRepo: 'https://github.com/SureForgeTech/sureforge-terminal',
     sourceLabel: 'Source on GitHub',
@@ -147,7 +151,7 @@ export const products = [
       },
       {
         question: 'How is SureForge Terminal distributed?',
-        answer: 'It is open source under Apache-2.0, signed and notarized for macOS, and available on GitHub and via the SureForgeTech Homebrew tap.',
+        answer: 'It is open source under Apache-2.0, signed and notarized for Apple silicon Macs with macOS 13 or later, and available on GitHub and via the SureForgeTech Homebrew tap.',
       },
     ],
   },
@@ -177,7 +181,7 @@ export const products = [
     description: 'A collection of FileMaker development productivity snippets for Alfred on macOS, including short triggers such as ;fmlet, ;fmcase, ;fmjsonsetelement, and ;fmsql. Requires Alfred Powerpack. This is an unofficial community tool and is not affiliated with Claris or FileMaker.',
     platforms: 'Alfred · macOS',
     link: 'https://sureforgetech.com/products/sureforge-fm-alfred/',
-    sourceRepo: 'https://github.com/SureForgeTech/sureforge-fm-snippets',
+    sourceRepo: 'https://github.com/ABD-Enterprises/sureforge-fm-snippets',
     sourceLabel: 'Source on GitHub',
     faqs: [
       {

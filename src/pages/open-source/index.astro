@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-const gh = (repo) => `https://github.com/SureForgeTech/${repo}`;
+const gh = (repo, owner = 'SureForgeTech') => `https://github.com/${owner}/${repo}`;
 
 const projects = [
   {
@@ -34,6 +34,7 @@ const projects = [
   {
     name: 'SureForge FM Snippets',
     repo: 'sureforge-fm-snippets',
+    owner: 'ABD-Enterprises',
     kind: 'Alfred snippets',
     platform: 'Alfred · macOS',
     license: 'Apache-2.0',
@@ -45,10 +46,10 @@ const projects = [
     kind: 'Local regulation research for MCP and CLI',
     platform: 'Node.js · Docker',
     license: 'Apache-2.0',
-    summary: 'Search and cite U.S. Code of Federal Regulations from a local index over MCP, CLI, and HTTP. Version 0.2.5 covers all 49 active CFR titles by default. The browser title picker lists indexed titles by number and name in Search and Browse. No telemetry.',
+    summary: 'Search and cite U.S. Code of Federal Regulations from a local index over MCP, CLI, and HTTP. Covers all active CFR titles by default. The browser title picker lists indexed titles by number and name in Search and Browse. No telemetry.',
     install: 'npm install -g cfr-free',
-    release: 'https://github.com/SureForgeTech/sureforge-cfr/releases/tag/v0.2.5',
-    store: { label: 'npm', href: 'https://www.npmjs.com/package/cfr-free/v/0.2.5' },
+    release: 'https://github.com/SureForgeTech/sureforge-cfr/releases/latest',
+    store: { label: 'npm', href: 'https://www.npmjs.com/package/cfr-free' },
   },
   {
     name: 'SureForge Zendesk',
@@ -62,7 +63,7 @@ const projects = [
     name: 'SureForge 1min',
     repo: 'sureforge-1min',
     kind: 'OpenAI-compatible gateway',
-    platform: 'Node.js',
+    platform: 'Python · Docker',
     license: 'Apache-2.0',
     summary: 'Lets tools that expect the OpenAI API use 1min.ai for models, chat and images. Not affiliated with 1min.ai.',
   },
@@ -112,8 +113,8 @@ const breadcrumbs = [
             {p.install && <pre class="oss-install"><code>{p.install}</code></pre>}
           </div>
           <div class="product-card-footer">
-            <a class="quiet-link" href={gh(p.repo)} target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
-            {p.release && <a class="quiet-link" href={p.release} target="_blank" rel="noopener">Release notes <span aria-hidden="true">↗</span></a>}
+            <a class="quiet-link" href={gh(p.repo, p.owner)} target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+            {p.release && <a class="quiet-link" href={p.release} target="_blank" rel="noopener">Latest release <span aria-hidden="true">↗</span></a>}
             {p.store && <a class="quiet-link" href={p.store.href} target="_blank" rel="noopener">{p.store.label} <span aria-hidden="true">↗</span></a>}
           </div>
         </article>
