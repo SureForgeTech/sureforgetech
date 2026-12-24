@@ -54,15 +54,15 @@ export const products = [
     faqs: [
       {
         question: 'Where can SureForge Policy run?',
-        answer: 'SureForge Policy runs in your own environment, including cloud, AWS GovCloud, and air-gapped networks. It runs on Docker, AWS ECS Fargate, Azure Container Apps, and Google Cloud Run.',
+        answer: 'SureForge Policy runs in your own environment, including cloud and AWS GovCloud, on Docker, AWS ECS Fargate, Azure Container Apps, or Google Cloud Run. It is designed to run in disconnected networks with self-hosted models.',
       },
       {
         question: 'How is AI governed inside SureForge Policy?',
-        answer: 'AI drafts cite their supporting evidence, a named person approves each update, and every step is recorded in an audit log. AI can be locked to FedRAMP-authorized providers such as AWS Bedrock in GovCloud or to self-hosted models.',
+        answer: 'AI-drafted narratives and questionnaire answers cite their source records. A person reviews each draft before it is used, and AI use is recorded in an audit log. AI can be locked to FedRAMP-authorized providers such as AWS Bedrock in GovCloud or to self-hosted models.',
       },
       {
         question: 'What compliance export formats does SureForge Policy support?',
-        answer: 'SureForge Policy exports to OSCAL 1.1.3, DoD eMASS, and CSV, and prepares findings, system security plans, and RMF assessment packages.',
+        answer: 'SureForge Policy exports OSCAL 1.1.3, CSV, and eMASS-format files that you import into eMASS yourself. It also prepares findings, system security plans, and RMF assessment packages.',
       },
     ],
   },
