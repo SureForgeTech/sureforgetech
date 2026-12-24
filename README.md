@@ -15,7 +15,7 @@ SureForgeTech builds practical software for the people who make, ship, secure, a
 | Product | What it does | Current status |
 | --- | --- | --- |
 | [SureForge Agent](https://sureforgetech.com/products/sureforge/) | AI coding-agent CLI. Your own Claude Code or Codex writes a change, your check runs, and a second session reviews it before a pull request opens. It never merges code. | Public preview · macOS 13.5+ (Apple silicon) · Unsigned, no sandbox |
-| [SureForge Studio](https://sureforgetech.com/products/studio/) | Multi-repository agent workstation for coordinating coding-agent sessions, execution, audit trails, stop/resume, and exportable work records. | Early development |
+| [SureForge Studio](https://sureforgetech.com/products/studio/) | Multi-repository agent workstation for coordinating coding-agent sessions, execution, audit trails, stop/resume, and exportable work records. | Early development · Proprietary · No public download |
 | [SureForge Gateway](https://sureforgetech.com/products/gateway/) | Local AI for government contractors with token tracking and limits by user and contract. | Forthcoming pilot · Targeting early 2027, subject to change |
 | [SureForge Policy](https://sureforgetech.com/products/policyforge/) | Security and compliance automation for cloud environments that aggregates existing security-tool evidence and prepares control findings and assessment artifacts. | Proprietary |
 | [SureForge Trellis](https://sureforgetech.com/products/trellisforge/) | Jira Cloud app for editable work hierarchies, planning, saved views, and reporting, working through each person's own Jira permissions. | Product information in development |

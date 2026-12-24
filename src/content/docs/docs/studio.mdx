@@ -10,7 +10,7 @@ SureForge Studio is a personal workstation for directing coding agents across se
 Studio does not try to be another coding agent. It runs existing agents in their own runtime and adds the parts they leave to you: a separate workspace for each task, an explicit decision before any edit is kept, and a record you can carry forward.
 
 <Aside type="caution" title="Early development">
-Studio is in early development and is not publicly available. There is no public download or install package yet. This page describes what works today and what is planned, so you can decide whether to follow its progress. Planned items have no dates and may change.
+Studio is in early development and is not publicly available. The current release, version 2.0.0, is private: there is no public download or install package. Studio is proprietary software, not open source. This page describes what that release does and what is planned, so you can decide whether to follow its progress. Planned items have no dates and may change.
 </Aside>
 
 ## Who it is for
@@ -28,15 +28,13 @@ It runs on your own machine for one person by default. Cloud services are option
 
 **Session.** A session is one agent working on one task. You choose the repository and describe the task; Studio starts the agent and streams its activity as it works.
 
-**Isolated workspace.** Each session works in its own Git worktree, a separate working copy of your repository. Your own checkout stays untouched while the agent works. Sessions in different worktrees of the same repository can run at the same time.
+**Isolated workspace.** Each session works in its own Git worktree, a separate working copy of your repository. Your own checkout stays untouched while the agent works. Sessions in different worktrees of the same repository can run at the same time. A separate working copy is not a sandbox: the agent runs on your machine, under your account, and what it can reach depends on that agent's own controls.
 
-**Edit approval.** When the agent has finished an edit, Studio shows you the changed files and the diff. You can:
+**Edit approval.** When the agent has finished an edit, Studio shows you the changed files and the diff. The session commits nothing until you approve. You can:
 
 - approve it **once**, which commits the edit in the session's workspace;
 - approve it **for the task**, so later turns of the same task are approved too;
 - **deny** it, which undoes exactly the edit you reviewed and nothing else.
-
-You can also keep only some of the changed files and deny the rest.
 
 **Validation.** You can name your own check command, such as your test suite. Studio runs it once after an approved edit and records the result. A failure is recorded so you can resume from it; Studio does not retry on its own.
 
@@ -52,7 +50,7 @@ A typical task looks like this:
 
 1. Pick a repository and an agent, and describe the task.
 2. Watch the session's activity as the agent works in its own workspace.
-3. Review the diff when the agent finishes, then approve, approve selected files, or deny.
+3. Review the diff when the agent finishes, then approve or deny.
 4. Let your check command run, and read the result in the session.
 5. Stop and resume as needed, or export the work record to keep or share it.
 
@@ -62,18 +60,18 @@ Studio also has a chat view with three access levels:
 - **Ask for approval** drafts changes as a diff for you to review and apply.
 - **Full access** lets the agent edit the conversation's workspace directly, where direct editing is turned on. You can still keep or discard the result.
 
-For a project hosted on GitHub, a Ship section lets you commit the conversation's changes, open a pull request, push updates and re-run failed checks. For other projects you can keep the changes as a local commit or discard them.
+For a project hosted on GitHub, a Ship section lets you commit the conversation's changes, open a pull request, push updates, re-run failed checks and merge. Merging needs passing checks and a clean review of the latest commit. For other projects you can keep the changes as a local commit or discard them.
 
 ## What works today
 
-- Sessions with two coding agents, Codex and Claude Code, through a local web interface and a command line.
+- Sessions with two coding agents, Codex and Claude Code, through a local web interface. The command line runs Codex sessions only.
 - A separate workspace for each session, with several sessions able to run on one repository at once.
-- Writing is switched off until you turn it on. While it is off, starting a session is refused and nothing in your repository changes.
-- Approve once, approve for the task, deny, or approve selected files.
+- Editing is switched off until you turn it on. While it is off, a session that would edit files is refused. In the web interface you can still ask questions or get a plan.
+- Approve once, approve for the task, or deny.
 - Your own check command, run once after an approved edit.
 - Stop, and resume that continues the agent's own session where the agent supports it.
 - Exporting a work record. Importing a record checks it and shows what it describes, but does not start a new session yet.
-- macOS and Linux. Agent sessions are not yet supported on Windows.
+- macOS and Linux, where Studio is tested. Agent sessions are not supported natively on Windows.
 
 Some parts are still partial. For example, edits are the only kind of action you can approve today, and the desktop app does not yet use the new session view.
 
