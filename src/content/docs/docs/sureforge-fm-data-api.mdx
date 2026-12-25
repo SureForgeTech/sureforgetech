@@ -9,11 +9,19 @@ SureForge FM Data API is a free, open-source VS Code extension for FileMaker dev
 
 You can also choose a template, match it to your FileMaker fields, try it privately and publish it to your own server. People use it in a browser, and each answer becomes a record in FileMaker.
 
-The extension is free under the Apache-2.0 license and collects no usage data. There is no account to create. It talks to your FileMaker server (or your own proxy), and, when you preview a web form, downloads the form app's packages from the public npm registry. If you publish to your own server, it also connects to that server. On the Visual Studio Marketplace it is listed as **FileMaker Data API Tools** (publisher SureForgeTech).
+The extension is free under the Apache-2.0 license and collects no usage data. There is no account to create. It talks to your FileMaker server (or your own proxy), and, when you preview a web form, downloads the form app's packages from the public npm registry. If you publish to your own server, it also connects to that server, and to DigitalOcean if you create a server there. On the Visual Studio Marketplace it is listed as **FileMaker Data API Tools** (publisher SureForgeTech).
 
-## Version 1.15.0
+## Version 1.15.1
 
-Version **1.15.0** is on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=SureForgeTech.filemaker-data-api-tools) and as a [GitHub release](https://github.com/SureForgeTech/sureforge-fm-data-api/releases/tag/v1.15.0). It follows 1.13.0 on the Marketplace and includes everything prepared for 1.14.0.
+Version **1.15.1** is on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=SureForgeTech.filemaker-data-api-tools) and as a [GitHub release](https://github.com/SureForgeTech/sureforge-fm-data-api/releases/tag/v1.15.1). It adds these to 1.15.0:
+
+- **[Create a server on DigitalOcean](#publish-your-portal) from the publish page.** You see DigitalOcean's current prices and agree to one first. This has not been tested with a live DigitalOcean account.
+- **A new submission appears on the public list right away.** To get this in a portal you already made, prepare it again and publish it.
+- **Publishing again.** **Try again** now works after a first publish that went online but was not recorded.
+
+### New in 1.15.0
+
+Version 1.15.0 followed 1.13.0 on the Marketplace and included everything prepared for 1.14.0.
 
 - **[Connect in one screen](#connect-to-a-server).** Enter your server address, account and password, select **Find my files** and pick your file.
 - **[Choose one of twelve templates](#build-a-web-form).** The extension suggests a FileMaker field for each question, and you check the matches. **Project Tracker** and **Directory** are new.
@@ -21,9 +29,9 @@ Version **1.15.0** is on the [Visual Studio Marketplace](https://marketplace.vis
 - **More for your staff.** Alongside the list and status board there is now an editable grid, a dashboard and a timeline.
 - **One place for a layout.** **FileMaker: Open Layout Workspace** shows a layout's fields and records and leads to the Query Builder and Script Runner.
 
-Claris says Claris Studio is discontinued on March 15, 2027. [Moving from Claris Studio](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/MOVING_FROM_CLARIS_STUDIO.md) explains what you can rebuild on your own FileMaker file and what you cannot.
+Claris says Claris Studio is discontinued on March 15, 2027. [Moving from Claris Studio](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.1/extension/docs/MOVING_FROM_CLARIS_STUDIO.md) explains what you can rebuild on your own FileMaker file and what you cannot.
 
-If you already host a portal, read the upgrade notes [from 1.13.0](https://sureforgetech.github.io/sureforge-fm-data-api/upgrade/#upgrading-from-1130-to-1140) and [to 1.15.0](https://sureforgetech.github.io/sureforge-fm-data-api/upgrade/#upgrading-from-1140-to-1150) first.
+If you already host a portal, read the upgrade notes first: [1.13.0 to 1.14.0](https://sureforgetech.github.io/sureforge-fm-data-api/upgrade/#upgrading-from-1130-to-1140), [1.14.0 to 1.15.0](https://sureforgetech.github.io/sureforge-fm-data-api/upgrade/#upgrading-from-1140-to-1150) and [1.15.0 to 1.15.1](https://sureforgetech.github.io/sureforge-fm-data-api/upgrade/#upgrading-from-1150-to-1151).
 
 ## What you need
 
@@ -34,7 +42,7 @@ If you already host a portal, read the upgrade notes [from 1.13.0](https://suref
 - **VS Code 1.96 or newer** on macOS, Windows or Linux, with a folder open. Schema snapshots, generated code and web forms are stored in that folder. Browser-only editors such as github.dev are not supported.
 
 <Aside type="caution">
-FileMaker Cloud sign-in with a Claris ID is not supported, and FileMaker Cloud is untested. The project's [compatibility notes](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/COMPATIBILITY.md) list which FileMaker Server versions should work and what has and has not been tested. The [1.15.0 release test](https://github.com/SureForgeTech/sureforge-fm-data-api/pull/864#issuecomment-8051532127) with a real FileMaker Server came after those notes.
+FileMaker Cloud sign-in with a Claris ID is not supported, and FileMaker Cloud is untested. The project's [compatibility notes](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.1/extension/docs/COMPATIBILITY.md) list which FileMaker Server versions should work and what has and has not been tested.
 </Aside>
 
 Use a FileMaker account set up only for this work, with only the access it needs. The account's privilege set is the one limit that always holds, whatever the extension, an AI tool or you do.
@@ -114,7 +122,7 @@ Claris's Agentic Development Kit (ADK) helps you work on FileMaker apps with a c
 
 Claris ADK connects to a hosted file on port 5003 using a Full Access account. The extension and published portals connect through the Data API over HTTPS, normally on port 443, using their limited Data API accounts. For setup details, see the [official Web Portal Guide's ADK section](https://sureforgetech.github.io/sureforge-fm-data-api/guide/web-portal/#working-with-clariss-agentic-development-kit).
 
-To give a coding agent the portal setup steps, run **FileMaker: Add Web Portal Guidance for AI Agents**. After you confirm, it adds or updates the extension's own section in the project's `AGENTS.md` and preserves the rest of the file. The [compatibility notes](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/COMPATIBILITY.md#real-server-runs) describe what was tested with Claris's pre-release kit.
+To give a coding agent the portal setup steps, run **FileMaker: Add Web Portal Guidance for AI Agents**. After you confirm, it adds or updates the extension's own section in the project's `AGENTS.md` and preserves the rest of the file. The [compatibility notes](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.1/extension/docs/COMPATIBILITY.md#real-server-runs) describe what was tested with Claris's pre-release kit.
 
 ## Browse layouts and fields
 
@@ -193,12 +201,13 @@ You can also start from **FileMaker: Build a Portal**. Choose a starter, then **
 
 ### Publish your portal
 
-Run **FileMaker: Publish Your Portal**, or select **Publish…** in the form editor. Your portal must be saved with FileMaker fields, not sample fields. There are two ways:
+Run **FileMaker: Publish Your Portal**, or select **Publish…** in the form editor. Your portal must be saved with FileMaker fields, not sample fields. There are three ways:
 
 - **My server.** The extension sends the portal to a Linux server you can sign in to, starts it with HTTPS and checks that it works. The server can be at Amazon, Azure, DigitalOcean or elsewhere, and the hosting company charges you for it. You can publish again, or select **Undo last publish** to return to the version before.
+- **New server on DigitalOcean.** Enter a DigitalOcean access token, choose a server and agree to its monthly price. The extension creates the server in your account and fills in the publish form. The token is not saved. DigitalOcean charges you until you delete the server in its control panel; the extension never deletes one.
 - **Download a ZIP.** You get everything needed to run the portal, with instructions for your IT team or hosting company. The ZIP holds no passwords.
 
-For **My server** you need a Linux server with at least 2 GB of memory and 3 GB of free disk space, Docker 28 or later with Docker Compose, ports 80 and 443 open, and a web address that points to it. You sign in to it with an SSH key, and each server runs one portal. Your connection must go directly to FileMaker Server; a **Proxy** connection cannot publish this way. The web server must be able to reach your FileMaker Server over HTTPS, and FileMaker Server needs a certificate from a public authority. [Set up a server and publish](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/PUBLISHING.md)
+For **My server** you need a Linux server with at least 2 GB of memory and 3 GB of free disk space, Docker 28 or later with Docker Compose, ports 80 and 443 open, and a web address that points to it. You sign in to it with an SSH key, and each server runs one portal. Your connection must go directly to FileMaker Server; a **Proxy** connection cannot publish this way. The web server must be able to reach your FileMaker Server over HTTPS, and FileMaker Server needs a certificate from a public authority. [Set up a server and publish](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.1/extension/docs/PUBLISHING.md)
 
 <Aside>
 **My server** does not send confirmation emails and sets up one staff account, named `staff`. For email or several staff accounts, use the ZIP and follow `DEPLOY.md`. Hosting that only accepts files, such as plain FTP hosting, cannot run a portal.
@@ -241,9 +250,9 @@ If you named a **Post-submission script**, it runs in FileMaker on the record ju
 ### A few things to know
 
 - In the private preview, files are not uploaded and confirmation emails are shown on screen instead of sent. The published form uploads files. It sends email only if you use the ZIP or deploy the bundle yourself, and add a mail service to the server settings.
-- The published form signs in to FileMaker with its own account, set on your web server. With **My server**, the FileMaker and staff passwords are saved in one private file on that server, `portal.env`, readable only by your account there. If a publish fails or is interrupted, an extra copy can remain; [the publishing guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/PUBLISHING.md#where-your-passwords-go) says how to find and delete it. If you use the ZIP, you add them to the server's settings yourself. They are never in the ZIP, your project folder or the visitor's browser. Use a FileMaker account that can only do what the form needs.
+- The published form signs in to FileMaker with its own account, set on your web server. With **My server**, the FileMaker and staff passwords are saved in one private file on that server, `portal.env`, readable only by your account there. If a publish fails or is interrupted, an extra copy can remain; [the publishing guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.1/extension/docs/PUBLISHING.md#where-your-passwords-go) says how to find and delete it. If you use the ZIP, you add them to the server's settings yourself. They are never in the ZIP, your project folder or the visitor's browser. Use a FileMaker account that can only do what the form needs.
 
-Before 1.15.0 was released, it was tested with a real FileMaker Server and test data: connecting, finding and changing records, publishing a form to a Linux server in Docker, and sending one submission that arrived in FileMaker. Publishing to rented servers at Amazon, Azure or DigitalOcean, or with a public HTTPS certificate, has not been tested yet. [Release test record](https://github.com/SureForgeTech/sureforge-fm-data-api/pull/864#issuecomment-8051532127)
+Version 1.15.0 was tested with a real FileMaker Server and test data: connecting, finding and changing records, publishing a form to a Linux server in Docker, and sending one submission that arrived in FileMaker. For 1.15.1, signing in and reading records were checked there again. Publishing to rented servers at Amazon, Azure or DigitalOcean, or with a public HTTPS certificate, has not been tested yet. [Release test record](https://github.com/SureForgeTech/sureforge-fm-data-api/pull/864#issuecomment-8051532127)
 
 Follow the [official Web Portal Guide](https://sureforgetech.github.io/sureforge-fm-data-api/guide/web-portal/) to test your form, staff access and any optional features on your own host before sharing it.
 
@@ -287,7 +296,7 @@ The Marketplace version includes everything these commands need. Older installat
 
 The extension can let AI tools in VS Code, the `@filemaker` chat participant (read only) and AI apps such as Claude Code or Cursor work with one connection. All of this is off until you turn on `filemaker.ai.enabled` in your **user** settings and choose a connection with **FileMaker: Set AI Access for Connection**. Changing records and running scripts need further switches, every change asks you first, and use is capped per session. An AI tool can only preview a deletion; it cannot delete a record.
 
-Anything an AI tool reads is sent to the AI provider you chose. Connect with a FileMaker account that can only read. Read [Using AI with FileMaker](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/USER_GUIDE.md#using-ai-with-filemaker) before you turn it on.
+Anything an AI tool reads is sent to the AI provider you chose. Connect with a FileMaker account that can only read. Read [Using AI with FileMaker](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.1/extension/docs/USER_GUIDE.md#using-ai-with-filemaker) before you turn it on.
 
 ## Useful settings
 
@@ -331,7 +340,7 @@ Start with **Test Connection** in the wizard; it tells you which step failed. **
 | A search returns nothing | No records match (FileMaker code 401). This is not the same as HTTP 401. |
 | Error 306 on save | Someone changed the record after you opened it. Reload and make your change again. |
 
-The [troubleshooting guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/TROUBLESHOOTING.md) explains each error, its cause and the fix.
+The [troubleshooting guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.1/extension/docs/TROUBLESHOOTING.md) explains each error, its cause and the fix.
 
 ## Get help
 
