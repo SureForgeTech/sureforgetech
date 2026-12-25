@@ -160,7 +160,7 @@ export const products = [
     slug: 'sureforge-fm-data-api',
     category: 'Developer productivity',
     status: 'Apache-2.0 · Free and open source',
-    description: 'Put your FileMaker database online from VS Code. Connect to FileMaker Server, choose one of twelve templates and publish a web portal to your own server. You can also find, edit and export records, track layout changes and generate TypeScript code.',
+    description: 'Put FileMaker forms and records online from VS Code. Connect to FileMaker Server, choose one of twelve templates and publish a web portal to your own server. You can also find, edit and export records, track layout changes and generate TypeScript code.',
     platforms: 'Visual Studio Code',
     link: 'https://sureforgetech.com/products/sureforge-fm-data-api/',
     sourceRepo: 'https://github.com/SureForgeTech/sureforge-fm-data-api',

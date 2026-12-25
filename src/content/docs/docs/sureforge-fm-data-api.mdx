@@ -9,7 +9,7 @@ SureForge FM Data API is a free, open-source VS Code extension for FileMaker dev
 
 You can also choose a template, match it to your FileMaker fields, try it privately and publish it to your own server. People use it in a browser, and each answer becomes a record in FileMaker.
 
-The extension is free under the Apache-2.0 license and collects no usage data. There is no account to create. It talks to your FileMaker server (or your own proxy), and, when you preview a web form, downloads the form app's packages from the public npm registry. On the Visual Studio Marketplace it is listed as **FileMaker Data API Tools** (publisher SureForgeTech).
+The extension is free under the Apache-2.0 license and collects no usage data. There is no account to create. It talks to your FileMaker server (or your own proxy), and, when you preview a web form, downloads the form app's packages from the public npm registry. If you publish to your own server, it also connects to that server. On the Visual Studio Marketplace it is listed as **FileMaker Data API Tools** (publisher SureForgeTech).
 
 ## Version 1.15.0
 
@@ -34,7 +34,7 @@ If you already host a portal, read the upgrade notes [from 1.13.0](https://suref
 - **VS Code 1.96 or newer** on macOS, Windows or Linux, with a folder open. Saved queries, schema snapshots, generated code and web forms are stored in that folder. Browser-only editors such as github.dev are not supported.
 
 <Aside type="caution">
-FileMaker Cloud sign-in with a Claris ID is not supported, and FileMaker Cloud is untested. The project's [compatibility notes](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/main/extension/docs/COMPATIBILITY.md) list which FileMaker Server versions should work and what has and has not been tested.
+FileMaker Cloud sign-in with a Claris ID is not supported, and FileMaker Cloud is untested. The project's [compatibility notes](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/COMPATIBILITY.md) list which FileMaker Server versions should work and what has and has not been tested. The [1.15.0 release test](https://github.com/SureForgeTech/sureforge-fm-data-api/pull/864#issuecomment-8051532127) with a real FileMaker Server came after those notes.
 </Aside>
 
 Use a FileMaker account set up only for this work, with only the access it needs. The account's privilege set is the one limit that always holds, whatever the extension, an AI tool or you do.
@@ -91,7 +91,7 @@ Other connection commands: **FileMaker: Connect**, **FileMaker: Disconnect**, **
 
 Passwords, proxy keys and sign-in tokens are kept in your computer's own password store (Keychain on macOS, Credential Manager on Windows, a keyring such as GNOME Keyring on Linux). They are never written to settings, profiles, saved queries, snapshots or logs.
 
-If you point a saved profile at a different server, proxy, account or database, its old password is cleared and you enter it again. A saved password is never sent somewhere new.
+If you point a saved profile at a different server, proxy, account or database, its old password is cleared and you enter it again. Changing a profile never sends its saved password to the new address. If you [publish to your own server](#publish-your-portal) with the account from your connection and leave the password empty, the saved password is sent to that server so the website can sign in.
 
 ### Certificates
 
@@ -121,7 +121,7 @@ To give a coding agent the portal setup steps, run **FileMaker: Add Web Portal G
 Select the FileMaker icon in the activity bar to open two views:
 
 - **Connections** lists your profiles and, under each, its layouts with their fields and value lists, schema snapshots and saved queries. Right-click a layout for common actions, such as opening the Query Builder, editing a record, running a script, taking a snapshot or generating types.
-- **Layout Inspector** shows the fields, portals, value lists and validation rules of one layout. Select a layout in Connections, or run **FileMaker: Select Layout for Inspector**.
+- **Layout Inspector** shows the fields, portals, value lists and validation rules of one layout. Select a layout in Connections, which also opens the **Layout Workspace**, or run **FileMaker: Select Layout for Inspector**.
 
 **FileMaker: Refresh Connections** reloads the list, and **FileMaker: Refresh Schema Cache** fetches fresh layout details. Layout, field and script names are used exactly as FileMaker lists them, so a space at the start or end is part of the name.
 
@@ -131,7 +131,7 @@ Select the FileMaker icon in the activity bar to open two views:
 
 1. Run **FileMaker: Open Query Builder**, or right-click a layout and choose it.
 2. Pick the profile and the layout.
-3. On the **Form** tab, choose a field, a condition (such as *equals*, *begins with*, *contains phrase*, *between* or *is empty*) and a value.
+3. The panel opens on **Browse**, where **Run** lists the layout's records. To search, select **Find**, then choose a field, a condition (such as *equals*, *begins with*, *contains phrase*, *between* or *is empty*) and a value.
 4. Use **Add request (OR)** for other matches, tick **Omit** to leave matches out, and use **Add sort field** to sort.
 5. Select **Run**, or press `Cmd+Enter` / `Ctrl+Enter`.
 
@@ -168,7 +168,7 @@ You can turn a FileMaker layout into a web form that anyone can fill in from a b
 <Steps>
 
 1. Run **FileMaker: Choose a Template** to see all twelve as pictures: **Event Registration**, **Feedback or Request Form**, **Service Inquiry**, **Appointment Request**, **Application**, **Contact Form**, **Support Ticket**, **Membership Sign-up**, **Suggestion Box**, **RSVP**, **Project Tracker** and **Directory**.
-2. Pick a template, a connection and a layout. The extension suggests a FileMaker field for each question. Check the matches, leave out the questions you do not need and select **Create my form**.
+2. Pick a template, a connection and a layout. The extension suggests a FileMaker field for each question. Check the matches, leave out the questions you do not need and select **Create my form**. To try a template without a server, select **Try it with sample data**.
 3. To choose the fields yourself, run **FileMaker: Create FM Web App** instead and pick a starter. Choosing the same starter again later reopens the form you saved. The fields can come from:
    - **Try sample fields** starts straight away with made-up data and no server.
    - **Use FileMaker fields** lets you pick a saved connection, a layout and the fields to include. If you have no connection yet, it helps you add one first. When switching a saved sample, review the changes to fields, choices, conditions and steps. The new draft starts with record pages, confirmation emails, scripts and related rows turned off.
@@ -198,7 +198,7 @@ Run **FileMaker: Publish Your Portal**, or select **Publish…** in the form edi
 - **My server.** The extension sends the portal to a Linux server you can sign in to, starts it with HTTPS and checks that it works. The server can be at Amazon, Azure, DigitalOcean or elsewhere, and the hosting company charges you for it. You can publish again, or select **Undo last publish** to return to the version before.
 - **Download a ZIP.** You get everything needed to run the portal, with instructions for your IT team or hosting company. The ZIP holds no passwords.
 
-For **My server** you need a Linux server with at least 2 GB of memory, Docker 28 or later with Docker Compose, ports 80 and 443 open, and a web address that points to it. The web server must be able to reach your FileMaker Server over HTTPS, and FileMaker Server needs a certificate from a public authority. [Set up a server and publish](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/PUBLISHING.md)
+For **My server** you need a Linux server with at least 2 GB of memory and 3 GB of free disk space, Docker 28 or later with Docker Compose, ports 80 and 443 open, and a web address that points to it. You sign in to it with an SSH key, and each server runs one portal. Your connection must go directly to FileMaker Server; a **Proxy** connection cannot publish this way. The web server must be able to reach your FileMaker Server over HTTPS, and FileMaker Server needs a certificate from a public authority. [Set up a server and publish](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/PUBLISHING.md)
 
 <Aside>
 **My server** does not send confirmation emails and sets up one staff account, named `staff`. For email or several staff accounts, use the ZIP and follow `DEPLOY.md`. Hosting that only accepts files, such as plain FTP hosting, cannot run a portal.
@@ -215,7 +215,7 @@ You can also use **FileMaker: Build a Portal** to prepare a bundle for a named e
 - **The form.** It checks each answer before sending. A multi-page form moves on only when the current page is filled in correctly, and going back keeps every answer. Hidden fields are not sent.
 - **File uploads.** The server refuses files that are too large or of a type you did not allow. Only a stored container field can take a file. Files never appear on a public page; only staff can reach them.
 - **Confirmation email.** It goes to the address the visitor typed. The record is saved first, so if the email cannot be sent the record still stands and the form says so. Published portals keep submission receipts on disk so a retry with the same submission ID can avoid creating a duplicate after a restart. If a submission may already have been saved, check FileMaker before resending it.
-- **Record pages,** if you turn them on. A list page with search and paging, and a detail page for one record. They show only the fields and records your form allows, and you choose whether they are open to anyone with the link or to signed-in staff only.
+- **Record pages,** if you turn them on. A list page with search and paging, and a detail page for one record. They show only the fields and records your form allows, and you choose whether they are open to anyone with the link or to signed-in staff only. With your own fields, records stay visible to staff only until you choose to show them to visitors. The public pages of **Suggestion Box**, **Project Tracker** and **Directory** have no filter: once visitors can see them, they show every record on the layout, up to 10,000. Use a layout that holds only records you want to make public.
 
 ### What your staff see
 
@@ -230,18 +230,18 @@ The staff area is at `/staff/<form id>` on the published form, and in the privat
 
 Staff see and change only the fields the form uses, and every edit is checked by the form's own rules. If someone else changed a record in the meantime, the save is refused instead of overwriting their change.
 
-If you host the portal yourself, you can set up several staff accounts, each with a role: **edit** to make changes, or **view** to read only. To remove someone's access, take their account out of the setting and restart the app. `DEPLOY.md` explains how.
+If you use the ZIP or deploy the bundle yourself, you can set up several staff accounts, each with a role: **edit** to make changes, or **view** to read only. To remove someone's access, take their account out of the setting and restart the app. `DEPLOY.md` explains how.
 
 ### After each submission
 
-If you named a **Post-submission script**, it runs in FileMaker on the record just created (in the published form only, not in the private preview). Only that one script can run; a visitor cannot ask for a different one. If the script fails, the record still stands, but the visitor is not told, so check the script's results in FileMaker.
+If you named a **Post-submission script**, it runs in FileMaker on the record just created (in the published form only, not in the private preview). Only that one script can run; a visitor cannot ask for a different one. If the script fails, the record still stands, and the form tells the visitor that it was saved, that the script did not finish and not to send it again. Check the script's results in FileMaker.
 
 ### A few things to know
 
-- In the private preview, files are not uploaded and confirmation emails are shown on screen instead of sent. The published form uploads files. It sends email only if you host it yourself and add a mail service to the server settings.
-- The published form signs in to FileMaker with its own account, set on your web server. Passwords live only in the server's settings, never in files or in the visitor's browser. Use a FileMaker account that can only do what the form needs.
+- In the private preview, files are not uploaded and confirmation emails are shown on screen instead of sent. The published form uploads files. It sends email only if you use the ZIP or deploy the bundle yourself, and add a mail service to the server settings.
+- The published form signs in to FileMaker with its own account, set on your web server. With **My server**, the FileMaker and staff passwords are saved in one private file on that server, `portal.env`, readable only by your account there. If you use the ZIP, you add them to the server's settings yourself. They are never in the ZIP, your project folder or the visitor's browser. Use a FileMaker account that can only do what the form needs.
 
-Before 1.15.0 was released, it was tested with a real FileMaker Server and test data: connecting, finding and changing records, publishing a contact form to a Linux server in Docker, and sending one submission that arrived in FileMaker. Publishing to rented servers at Amazon, Azure or DigitalOcean has not been tested yet. [Release test record](https://github.com/SureForgeTech/sureforge-fm-data-api/pull/864#issuecomment-8051532127)
+Before 1.15.0 was released, it was tested with a real FileMaker Server and test data: connecting, finding and changing records, publishing a form to a Linux server in Docker, and sending one submission that arrived in FileMaker. Publishing to rented servers at Amazon, Azure or DigitalOcean, or with a public HTTPS certificate, has not been tested yet. [Release test record](https://github.com/SureForgeTech/sureforge-fm-data-api/pull/864#issuecomment-8051532127)
 
 Follow the [official Web Portal Guide](https://sureforgetech.github.io/sureforge-fm-data-api/guide/web-portal/) to test your form, staff access and any optional features on your own host before sharing it.
 
@@ -285,7 +285,7 @@ The Marketplace version includes everything these commands need. Older installat
 
 The extension can let AI tools in VS Code, the `@filemaker` chat participant (read only) and AI apps such as Claude Code or Cursor work with one connection. All of this is off until you turn on `filemaker.ai.enabled` in your **user** settings and choose a connection with **FileMaker: Set AI Access for Connection**. Changing records and running scripts need further switches, every change asks you first, and use is capped per session. An AI tool can only preview a deletion; it cannot delete a record.
 
-Anything an AI tool reads is sent to the AI provider you chose. Connect with a FileMaker account that can only read. Read [Using AI with FileMaker](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/main/extension/docs/USER_GUIDE.md#using-ai-with-filemaker) before you turn it on.
+Anything an AI tool reads is sent to the AI provider you chose. Connect with a FileMaker account that can only read. Read [Using AI with FileMaker](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/USER_GUIDE.md#using-ai-with-filemaker) before you turn it on.
 
 ## Useful settings
 
@@ -305,7 +305,7 @@ A project's own settings can make the extension stricter, for example by turning
 
 ## Your data and security
 
-- **No usage data.** Nothing is sent to the extension's authors. Requests go to your FileMaker server or your proxy; to an AI provider only if you turn AI features on; and, when you start a web form preview, to the public npm registry to download the app's packages.
+- **No usage data.** Nothing is sent to the extension's authors. Requests go to your FileMaker server or your proxy; to an AI provider only if you turn AI features on; when you start a web form preview, to the public npm registry to download the app's packages; and, when you publish to **My server**, to that server and its website.
 - **Passwords stay in your computer's password store.** Logs, history and error details hide passwords and sign-in tokens.
 - **What is stored on your computer:** connection profiles (without passwords) in VS Code; saved queries, history and schema snapshots in your project. Snapshots, saved queries and the offline cache are not encrypted and contain internal names, so keep them out of public repositories.
 - **Risky actions ask first,** including deletes, bulk updates, scripts started from a web layout and running project plugins.
@@ -329,7 +329,7 @@ Start with **Test Connection** in the wizard; it tells you which step failed. **
 | A search returns nothing | No records match (FileMaker code 401). This is not the same as HTTP 401. |
 | Error 306 on save | Someone changed the record after you opened it. Reload and make your change again. |
 
-The [troubleshooting guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/main/extension/docs/TROUBLESHOOTING.md) explains each error, its cause and the fix.
+The [troubleshooting guide](https://github.com/SureForgeTech/sureforge-fm-data-api/blob/v1.15.0/extension/docs/TROUBLESHOOTING.md) explains each error, its cause and the fix.
 
 ## Get help
 
