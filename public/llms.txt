@@ -53,7 +53,7 @@ Security policy: https://sureforgetech.com/.well-known/security.txt
   - Product: https://sureforgetech.com/products/terminal-workspace/
   - Docs: https://sureforgetech.com/docs/terminal-workspace/
   - Source: https://github.com/SureForgeTech/sureforge-terminal
-- **SureForge FM Data API** — Free, Apache-2.0 (Visual Studio Code). Extension for FileMaker Data API queries, schema diffs, TypeScript generation, and web forms.
+- **SureForge FM Data API** — Free, Apache-2.0 (Visual Studio Code). Extension for connecting to FileMaker Server, building web portals from twelve templates and publishing them to your own server, plus Data API queries, schema diffs, and TypeScript generation.
   - Product: https://sureforgetech.com/products/sureforge-fm-data-api/
   - Docs: https://sureforgetech.com/docs/sureforge-fm-data-api/
   - Source: https://github.com/SureForgeTech/sureforge-fm-data-api
