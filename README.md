@@ -24,7 +24,6 @@ SureForgeTech builds practical software for the people who make, ship, secure, a
 | [SureForge FM Data API](https://sureforgetech.com/products/sureforge-fm-data-api/) | Apache-2.0-licensed VS Code extension for connecting to FileMaker, building web portals from templates and publishing them, plus Data API records, schema and batch work. | Apache-2.0 · Free and open source |
 | [SureForge FM Snippets](https://sureforgetech.com/products/sureforge-fm-alfred/) | Apache-2.0-licensed Alfred snippets for FileMaker development on macOS. Requires Alfred Powerpack. | Apache-2.0 · Free |
 | [SureForge CFR](https://github.com/SureForgeTech/sureforge-cfr) | Local search of the U.S. Code of Federal Regulations over MCP, CLI, and HTTP. | Apache-2.0 · Free · Node.js or Docker |
-| [SureForge 1min](https://github.com/SureForgeTech/sureforge-1min) | OpenAI-compatible gateway for 1min.ai. Unofficial. | Apache-2.0 · Free · Python or Docker |
 | [SureForge Flow](https://sureforgetech.com/products/flowforge/) | Multi-tenant application platform with control/runtime planes, tenant metadata, deployment management, and SSO support. | In development |
 
 Product names may evolve. References to third-party products identify compatibility only and do not imply affiliation. Product capabilities and availability are described according to their current maturity.
