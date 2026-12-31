@@ -17,7 +17,7 @@ SureForgeTech builds practical software for individual makers and engineering te
 | Product | What it helps you do | Availability |
 | --- | --- | --- |
 | **[SureForge Agent](https://sureforgetech.com/products/sureforge/)** | Say what you want changed. Your own Claude Code or Codex writes it, your check runs, and a second session reviews it before a pull request opens. Agent never merges code. | Public preview · macOS 13.5+ (Apple silicon) · Unsigned, no sandbox |
-| **[SureForge Sandbox](https://github.com/SureForgeTech/homebrew-tap/blob/main/docs/sureforge-sandbox.md)** | Run AI coding agents in a virtual machine, away from your Mac's files, and reach only the repositories you admit. | Free · macOS (Apple silicon) · Source not public |
+| **[SureForge Sandbox](https://github.com/SureForgeTech/homebrew-tap/blob/main/docs/sureforge-sandbox.md)** | Run AI coding agents in a virtual machine, away from your Mac's files. It can read any public repository, but it cannot write to repositories you did not approve. | Free · macOS (Apple silicon) · Source not public |
 | **[SureForge Studio](https://sureforgetech.com/products/studio/)** | Coordinate coding-agent sessions, context, history, and handoffs across multiple repositories. | Early development |
 | **[SureForge Gateway](https://sureforgetech.com/products/gateway/)** | Run local AI in your own environment, with token tracking and limits by user and contract. | Forthcoming pilot · Targeting early 2027, subject to change |
 | **[SureForge Policy](https://sureforgetech.com/products/policyforge/)** | Organize security evidence, evaluate controls, and prepare compliance assessment artifacts. | Proprietary |
@@ -34,5 +34,5 @@ Availability and maturity vary by product. Planned integrations and capabilities
 ## Around the organization
 
 - **[Corporate website and product portfolio](https://github.com/SureForgeTech/sureforgetech)** — the public website, product catalog, documentation, and approved branding.
-- **[Homebrew tap](https://github.com/SureForgeTech/homebrew-tap)** — run `brew tap sureforgetech/tap`, then `brew install sureforgetech/tap/<name>` to install Agent, Sandbox, Capture, Terminal and CFR on a Mac with Homebrew.
+- **[Homebrew tap](https://github.com/SureForgeTech/homebrew-tap)** — run `brew tap sureforgetech/tap`, then `brew trust --tap sureforgetech/tap` once per Mac, then `brew install sureforgetech/tap/<name>` to install Agent, Sandbox, Capture, Terminal and CFR on a Mac with Homebrew.
 - **[Visit SureForgeTech.com](https://sureforgetech.com)** — find the tool for your next project or everyday workflow.
