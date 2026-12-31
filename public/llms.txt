@@ -30,7 +30,7 @@ Security policy: https://sureforgetech.com/.well-known/security.txt
   - Product: https://sureforgetech.com/products/sureforge/
   - Docs: https://sureforgetech.com/docs/sureforge/
   - Install and setup: https://github.com/SureForgeTech/homebrew-tap/blob/main/docs/sureforge-agent.md
-- **SureForge Sandbox** — Free (Apple silicon Macs). Runs AI coding agents in a virtual machine, away from the Mac's files, with limited GitHub access. Installed with Homebrew; the source is not public.
+- **SureForge Sandbox** — Free (Apple silicon Macs). Runs AI coding agents in a virtual machine, away from the Mac's files, and reaches only the repositories you admit. Installed with Homebrew; the source is not public.
   - Install and setup: https://github.com/SureForgeTech/homebrew-tap/blob/main/docs/sureforge-sandbox.md
   - Promises and limits: https://github.com/SureForgeTech/homebrew-tap/blob/main/docs/sandbox-safety.md
 - **SureForge Studio** — Early development. Desktop workstation for coordinating coding-agent sessions across repositories with isolated Git working copies, edit approvals, and audit trails.
