@@ -78,6 +78,102 @@ function parseRobotsGroups(text) {
   return agentRules;
 }
 
+// A `.js` inside :not(...) is the opposite of a scripting condition: it matches the page
+// that has no scripting. Only a `.js` outside a negation gates a rule on scripting.
+function isScriptedSelector(selector) {
+  return /\.js\b/.test(selector.replace(/:not\([^()]*\)/g, ' '));
+}
+
+// The classes the corporate header is built from; a rule that mentions one of them
+// describes the header and not the documentation theme.
+const NAVIGATION_CLASSES = new Set(['js', 'shell', 'navigation', 'expanded-navigation', 'navigation-links', 'open']);
+
+function cssClassTokens(selector) {
+  return (selector.match(/\.[A-Za-z0-9_-]+/g) ?? []).map((token) => token.slice(1));
+}
+
+function cssHasClass(selector, name) {
+  return new RegExp(`\\.${name}(?![\\w-])`).test(selector);
+}
+
+// The build writes both `max-width:1100px` and the range form `width<=1100px`.
+function cssMediaCondition(condition) {
+  const max = condition.match(/max-width:\s*(\d+)px/) ?? condition.match(/width\s*<=\s*(\d+)px/);
+  const min = condition.match(/min-width:\s*(\d+)px/) ?? condition.match(/width\s*>=\s*(\d+)px/);
+  return {
+    maxWidth: max ? Number(max[1]) : null,
+    minWidth: min ? Number(min[1]) : null,
+  };
+}
+
+function cssRules(text) {
+  return [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
+    selector: selector.trim(),
+    body,
+  }));
+}
+
+// Split the built CSS into its media blocks so every rule keeps the width it applies to.
+function cssBlocks(css) {
+  const blocks = [];
+  let index = 0;
+  while (index < css.length) {
+    const at = css.indexOf('@media', index);
+    if (at === -1) {
+      blocks.push({ maxWidth: null, rules: cssRules(css.slice(index)) });
+      break;
+    }
+    if (at > index) {
+      blocks.push({ maxWidth: null, rules: cssRules(css.slice(index, at)) });
+    }
+    const open = css.indexOf('{', at);
+    const condition = css.slice(at, open);
+    let depth = 0;
+    let cursor = open;
+    for (; cursor < css.length; cursor += 1) {
+      if (css[cursor] === '{') depth += 1;
+      else if (css[cursor] === '}') {
+        depth -= 1;
+        if (depth === 0) break;
+      }
+    }
+    blocks.push({
+      ...cssMediaCondition(condition),
+      rules: cssRules(css.slice(open + 1, cursor)),
+    });
+    index = cursor + 1;
+  }
+  return blocks;
+}
+
+function cssDeclaration(body, property) {
+  const match = body.match(new RegExp(`(?:^|;)\\s*${property}\\s*:\\s*([^;]+)`));
+  return match ? match[1].trim() : null;
+}
+
+// The declaration that wins at a width: the most specific one, then the last one written.
+function effectiveDeclaration(declarations, width) {
+  let best = null;
+  for (const declaration of declarations) {
+    if (declaration.maxWidth != null && width > declaration.maxWidth) continue;
+    if (declaration.minWidth != null && width < declaration.minWidth) continue;
+    if (!best
+      || declaration.specificity > best.specificity
+      || (declaration.specificity === best.specificity && declaration.order > best.order)) {
+      best = declaration;
+    }
+  }
+  return best;
+}
+
+function sameLength(a, b) {
+  const pixels = /^(-?\d+(?:\.\d+)?)px$/;
+  const left = a.match(pixels);
+  const right = b.match(pixels);
+  if (left && right) return Number(left[1]) === Number(right[1]);
+  return a.replace(/\s+/g, '') === b.replace(/\s+/g, '');
+}
+
 async function main() {
   // 1. Check robots.txt
   const robots = await readFile(new URL('robots.txt', DIST), 'utf8');
@@ -250,7 +346,7 @@ async function main() {
     fail('built CSS has no rule that hides .navigation-links at narrow widths');
   }
   for (const rule of hiddenNavRules) {
-    if (!/\.js\b/.test(rule.selector)) {
+    if (!isScriptedSelector(rule.selector)) {
       fail(`built CSS hides the navigation without a scripting condition: ${rule.selector}`);
     }
   }
@@ -259,15 +355,80 @@ async function main() {
     body,
   }));
   for (const rule of toggleRules) {
-    if (/display:flex/.test(rule.body) && !/\.js\b/.test(rule.selector)) {
+    if (/display:flex/.test(rule.body) && !isScriptedSelector(rule.selector)) {
       fail(`built CSS shows the menu button without a scripting condition: ${rule.selector}`);
     }
   }
   if (!/[^{}]*\.js[^{}]*navigation-links\{/.test(siteCss)) {
     fail('built CSS has no .js-gated rule for .navigation-links');
   }
-  if (!/html:not\(\.js\)/.test(siteCss)) {
-    fail('built CSS has no rule for the navigation without scripting');
+
+  const blocks = cssBlocks(siteCss);
+  for (const block of blocks) {
+    for (const rule of block.rules) {
+      // The rule that applies when scripting is off has to leave the links visible.
+      if (/:not\(\.js\)/.test(rule.selector) && /navigation/.test(rule.selector) && /display:none/.test(rule.body)) {
+        fail(`built CSS hides the navigation when scripting is off: ${rule.selector}`);
+      }
+    }
+  }
+
+  // The open menu panel must sit flush under the header: the offset that positions the
+  // panel has to win over the offset of the wider breakpoint, so the rule that sets it
+  // needs at least the specificity of the rule that positions the panel.
+  const navHeightDeclarations = [];
+  const panelTopDeclarations = [];
+  let declarationOrder = 0;
+  for (const block of blocks) {
+    for (const rule of block.rules) {
+      const tokens = cssClassTokens(rule.selector);
+      if (tokens.some((token) => !NAVIGATION_CLASSES.has(token))) continue;
+      if (/:not\(/.test(rule.selector)) continue;
+      const specificity = tokens.length;
+      const height = cssDeclaration(rule.body, 'height');
+      const top = cssDeclaration(rule.body, 'top');
+      if (height !== null && cssHasClass(rule.selector, 'navigation') && !cssHasClass(rule.selector, 'navigation-links')) {
+        navHeightDeclarations.push({
+          maxWidth: block.maxWidth,
+          minWidth: block.minWidth,
+          specificity,
+          value: height,
+          order: declarationOrder++,
+        });
+      }
+      if (top !== null && cssHasClass(rule.selector, 'navigation-links')) {
+        panelTopDeclarations.push({
+          maxWidth: block.maxWidth,
+          minWidth: block.minWidth,
+          specificity,
+          value: top,
+          order: declarationOrder++,
+        });
+      }
+    }
+  }
+  const widths = new Set([1440]);
+  for (const declaration of [...navHeightDeclarations, ...panelTopDeclarations]) {
+    if (declaration.maxWidth != null) {
+      widths.add(declaration.maxWidth);
+      widths.add(declaration.maxWidth + 1);
+    }
+    if (declaration.minWidth != null) {
+      widths.add(declaration.minWidth);
+      widths.add(declaration.minWidth - 1);
+    }
+  }
+  for (const width of [...widths].sort((a, b) => a - b)) {
+    const panel = effectiveDeclaration(panelTopDeclarations, width);
+    if (!panel) continue;
+    const header = effectiveDeclaration(navHeightDeclarations, width);
+    if (!header) {
+      fail(`built CSS has no header height to compare the menu panel offset with at ${width}px`);
+      continue;
+    }
+    if (!sameLength(panel.value, header.value)) {
+      fail(`the open menu panel starts ${panel.value} from the top of the viewport at ${width}px, but the header is ${header.value} tall`);
+    }
   }
 
   let navPages = 0;
@@ -322,10 +483,14 @@ async function main() {
   // 8. The 404 page must not publish a canonical URL that answers with a 404.
   const notFoundDoc = parse(await readFile(new URL('404.html', DIST), 'utf8'));
   const notFoundCanonicals = [];
+  const notFoundOgUrls = [];
   let notFoundNoIndex = false;
   walkNodes(notFoundDoc, (node) => {
     if (node.tagName === 'link' && getAttr(node, 'rel') === 'canonical') {
       notFoundCanonicals.push(getAttr(node, 'href'));
+    }
+    if (node.tagName === 'meta' && getAttr(node, 'property') === 'og:url') {
+      notFoundOgUrls.push(getAttr(node, 'content'));
     }
     if (node.tagName === 'meta' && getAttr(node, 'name') === 'robots') {
       notFoundNoIndex = (getAttr(node, 'content') ?? '').includes('noindex');
@@ -334,8 +499,23 @@ async function main() {
   if (notFoundCanonicals.length > 0) {
     fail(`404.html publishes a canonical URL that does not resolve: ${JSON.stringify(notFoundCanonicals)}`);
   }
+  if (notFoundOgUrls.length > 0) {
+    fail(`404.html publishes an og:url that does not resolve: ${JSON.stringify(notFoundOgUrls)}`);
+  }
   if (!notFoundNoIndex) {
     fail('404.html is not marked noindex');
+  }
+
+  // A page that answers with 200 keeps its sharing URL, so the 404 is the only page
+  // that gives one up.
+  const docsOgUrls = [];
+  walkNodes(parse(await readFile(new URL('docs/index.html', DIST), 'utf8')), (node) => {
+    if (node.tagName === 'meta' && getAttr(node, 'property') === 'og:url') {
+      docsOgUrls.push(getAttr(node, 'content'));
+    }
+  });
+  if (docsOgUrls.length === 0) {
+    fail('docs/index.html no longer publishes an og:url');
   }
 
   // 9. The Terminal guide must describe the sidebar of the current release.
@@ -347,17 +527,28 @@ async function main() {
     fail('docs/terminal-workspace/index.html does not describe the current left bar');
   }
 
-  // 10. The content security policy must allow the inline scripts the pages rely on.
-  const inlineScripts = [];
-  walkNodes(homeDoc, (node) => {
-    if (node.tagName === 'script' && !getAttr(node, 'src') && getAttr(node, 'type') !== 'application/ld+json') {
-      inlineScripts.push(allText(node));
-    }
-  });
-  for (const script of inlineScripts) {
-    const hash = createHash('sha256').update(script, 'utf8').digest('base64');
-    if (!headers.includes(`'sha256-${hash}'`)) {
-      fail(`the content security policy does not allow an inline script on index.html: ${script.slice(0, 60)}`);
+  // 10. The content security policy must allow the inline scripts every page relies on.
+  let inlineScripts = 0;
+  for (const filePath of htmlFiles) {
+    const rel = relative(DIST_DIR, filePath);
+    const pageDoc = parse(await readFile(filePath, 'utf8'));
+    const pageScripts = [];
+    walkNodes(pageDoc, (node) => {
+      const type = getAttr(node, 'type');
+      if (node.tagName === 'script' && !getAttr(node, 'src') && type !== 'application/ld+json' && type !== 'application/json') {
+        pageScripts.push(allText(node));
+      }
+    });
+    for (const script of pageScripts) {
+      if (!script) continue;
+      const hash = createHash('sha256').update(script, 'utf8').digest('base64');
+      inlineScripts += 1;
+      if (!headers.includes(`'sha256-${hash}'`)) {
+        fail(`${rel}: the content security policy does not allow an inline script: ${script.slice(0, 60)}`);
+      }
+      if (!worker.includes(`'sha256-${hash}'`)) {
+        fail(`${rel}: the Pages worker does not allow an inline script: ${script.slice(0, 60)}`);
+      }
     }
   }
 
