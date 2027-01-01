@@ -1,0 +1,14 @@
+---
+const { head } = Astro.locals.starlightRoute;
+// Starlight builds a canonical from the request path. The 404 route has no page of its own:
+// https://sureforgetech.com/404/ answers with a 404 status, so the page must not point at it.
+const isNotFound = /^\/404\/?$/.test(Astro.url.pathname);
+const tags = isNotFound
+	? head.filter(({ attrs }) => attrs?.rel !== 'canonical' && attrs?.property !== 'og:url')
+	: head;
+---
+
+{tags.map(({ tag: Tag, attrs, content }) => (
+	<Tag {...attrs} set:html={content} />
+))}
+{isNotFound && <meta name="robots" content="noindex" />}

@@ -7,6 +7,7 @@ export default defineConfig({
   site: 'https://sureforgetech.com',
   integrations: [sitemap(),
     starlight({
+      components: { Head: './src/components/Head.astro' },
       title: 'SureForge Documentation',
       description: 'Documentation for tools from SureForgeTech.',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/SureForgeTech' }],
