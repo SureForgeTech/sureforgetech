@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +29,12 @@ function textContent(node) {
   return (node.childNodes ?? [])
     .filter((c) => c.nodeName === '#text')
     .map((c) => c.value)
+    .join('');
+}
+
+function allText(node) {
+  return (node.childNodes ?? [])
+    .map((c) => (c.nodeName === '#text' ? c.value : allText(c)))
     .join('');
 }
 
@@ -219,6 +227,137 @@ async function main() {
           fail(`${rel}: JSON-LD missing FAQPage`);
         }
       }
+    }
+  }
+
+
+  // 6. The primary navigation must stay reachable without JavaScript.
+  let siteCss = '';
+  for (const entry of entries) {
+    if (entry.isFile() && entry.name.endsWith('.css') && entry.parentPath.endsWith('_astro')) {
+      siteCss += await readFile(join(entry.parentPath, entry.name), 'utf8');
+    }
+  }
+  if (!siteCss) {
+    fail('no built CSS found in dist/_astro');
+  }
+  const navRules = [...siteCss.matchAll(/([^{}]*navigation-links)\{([^}]*)\}/g)].map(([, selector, body]) => ({
+    selector: selector.trim(),
+    body,
+  }));
+  const hiddenNavRules = navRules.filter((rule) => /display:none/.test(rule.body));
+  if (hiddenNavRules.length === 0) {
+    fail('built CSS has no rule that hides .navigation-links at narrow widths');
+  }
+  for (const rule of hiddenNavRules) {
+    if (!/\.js\b/.test(rule.selector)) {
+      fail(`built CSS hides the navigation without a scripting condition: ${rule.selector}`);
+    }
+  }
+  const toggleRules = [...siteCss.matchAll(/([^{}]*menu-toggle)\{([^}]*)\}/g)].map(([, selector, body]) => ({
+    selector: selector.trim(),
+    body,
+  }));
+  for (const rule of toggleRules) {
+    if (/display:flex/.test(rule.body) && !/\.js\b/.test(rule.selector)) {
+      fail(`built CSS shows the menu button without a scripting condition: ${rule.selector}`);
+    }
+  }
+  if (!/[^{}]*\.js[^{}]*navigation-links\{/.test(siteCss)) {
+    fail('built CSS has no .js-gated rule for .navigation-links');
+  }
+  if (!/html:not\(\.js\)/.test(siteCss)) {
+    fail('built CSS has no rule for the navigation without scripting');
+  }
+
+  let navPages = 0;
+  for (const filePath of htmlFiles) {
+    const rel = relative(DIST_DIR, filePath);
+    const html = await readFile(filePath, 'utf8');
+    if (!html.includes('class="shell navigation expanded-navigation"')) continue;
+    navPages += 1;
+    if (!/document\.documentElement\.classList\.add\(\s*['"]js['"]\s*\)/.test(html)) {
+      fail(`${rel}: missing the inline script that marks the page as scripted`);
+    }
+  }
+  if (navPages === 0) {
+    fail('no built page uses the corporate navigation');
+  }
+
+  // 7. Every homepage product card must reach its product page without scripting.
+  const homeDoc = parse(await readFile(new URL('index.html', DIST), 'utf8'));
+  let productGrid = null;
+  walkNodes(homeDoc, (node) => {
+    if (node.tagName === 'div' && getAttr(node, 'id') === 'product-grid') productGrid = node;
+  });
+  if (!productGrid) {
+    fail('index.html has no #product-grid');
+  } else {
+    const gridControls = [];
+    walkNodes(productGrid, (node) => {
+      if (node.tagName === 'a' || node.tagName === 'button') gridControls.push(node);
+    });
+    const exploreControls = gridControls.filter((node) =>
+      (getAttr(node, 'class') ?? '').split(/\s+/).includes('explore-product')
+    );
+    if (exploreControls.length === 0) {
+      fail('index.html has no .explore-product controls');
+    }
+    for (const control of exploreControls) {
+      const href = getAttr(control, 'href');
+      if (control.tagName !== 'a' || !href) {
+        fail(`index.html: .explore-product is a <${control.tagName}> without href and cannot reach the product page without scripting`);
+        continue;
+      }
+      if (!/^\/products\/[^/]+\/$/.test(href)) {
+        fail(`index.html: .explore-product href ${href} is not a product page path`);
+        continue;
+      }
+      if (!existsSync(join(DIST_DIR, href, 'index.html'))) {
+        fail(`index.html: .explore-product href ${href} has no built page`);
+      }
+    }
+  }
+
+  // 8. The 404 page must not publish a canonical URL that answers with a 404.
+  const notFoundDoc = parse(await readFile(new URL('404.html', DIST), 'utf8'));
+  const notFoundCanonicals = [];
+  let notFoundNoIndex = false;
+  walkNodes(notFoundDoc, (node) => {
+    if (node.tagName === 'link' && getAttr(node, 'rel') === 'canonical') {
+      notFoundCanonicals.push(getAttr(node, 'href'));
+    }
+    if (node.tagName === 'meta' && getAttr(node, 'name') === 'robots') {
+      notFoundNoIndex = (getAttr(node, 'content') ?? '').includes('noindex');
+    }
+  });
+  if (notFoundCanonicals.length > 0) {
+    fail(`404.html publishes a canonical URL that does not resolve: ${JSON.stringify(notFoundCanonicals)}`);
+  }
+  if (!notFoundNoIndex) {
+    fail('404.html is not marked noindex');
+  }
+
+  // 9. The Terminal guide must describe the sidebar of the current release.
+  const terminalText = allText(parse(await readFile(new URL('docs/terminal-workspace/index.html', DIST), 'utf8')));
+  if (terminalText.includes('Local Vault')) {
+    fail('docs/terminal-workspace/index.html still describes a Local Vault sidebar, which release 0.6.1 removed');
+  }
+  if (!terminalText.includes('hosts you pinned')) {
+    fail('docs/terminal-workspace/index.html does not describe the current left bar');
+  }
+
+  // 10. The content security policy must allow the inline scripts the pages rely on.
+  const inlineScripts = [];
+  walkNodes(homeDoc, (node) => {
+    if (node.tagName === 'script' && !getAttr(node, 'src') && getAttr(node, 'type') !== 'application/ld+json') {
+      inlineScripts.push(allText(node));
+    }
+  });
+  for (const script of inlineScripts) {
+    const hash = createHash('sha256').update(script, 'utf8').digest('base64');
+    if (!headers.includes(`'sha256-${hash}'`)) {
+      fail(`the content security policy does not allow an inline script on index.html: ${script.slice(0, 60)}`);
     }
   }
 
